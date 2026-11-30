@@ -290,7 +290,7 @@ O capítulo usa a página de detalhe (§5.5) com a barra sempre presente ("Seç�
 
 - **Carga enxuta:** HTML + `tailwind.css` + `styles.css` + scripts locais + 8 WOFF2 (Alegreya, subconjunto de pesos realmente usados). Sem imagens pesadas no caminho crítico.
 - **Fontes com `font-display: swap`** e precache no service worker: a primeira visita mostra o texto na fonte de reserva; as seguintes já vêm do cache.
-- **JSON sob demanda:** índice de aventuras, depois a aventura escolhida, mais condições e eventos globais.
+- **JSON sob demanda:** índice de aventuras, depois a aventura escolhida, mais condições, eventos e materiais de região globais.
 - **Service worker:** lista de assets gerada por `node scripts/gerar-sw.js`; `npm run check-sw` falha se ela estiver desatualizada.
 
 ---

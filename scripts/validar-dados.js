@@ -217,10 +217,10 @@ function main() {
     }
   }
 
-  // 4. Arquivos globais (condicoes.json, eventos-estrada.json) são compartilhados entre
+  // 4. Arquivos globais (condicoes.json, eventos-estrada.json, materiais-regiao.json) são compartilhados entre
   // todas as aventuras e não têm seções próprias de npcs/bestiario/itens — um marcador de
   // drill-down ali só resolveria por coincidência, então é sempre tratado como erro.
-  for (const nome of ['condicoes.json', 'eventos-estrada.json']) {
+  for (const nome of ['condicoes.json', 'eventos-estrada.json', 'materiais-regiao.json']) {
     const caminho = path.join(DATA_DIR, nome);
     const conteudo = dados.get(caminho);
     if (!conteudo) continue;
@@ -234,6 +234,32 @@ function main() {
     } else {
       ok(`${relativo}: nenhum marcador de drill-down (esperado — arquivo global)`);
     }
+  }
+
+  // 4.0 Materiais de região: cada verbete é uma regra (lista "regras") ou um bioma
+  // (lista "materiais" com ferramentas conhecidas). Erro de digitação aqui só
+  // apareceria como uma linha estranha no meio da sessão.
+  const matPath = path.join(DATA_DIR, 'materiais-regiao.json');
+  const mats = dados.get(matPath);
+  if (mats) {
+    const FERRAMENTAS = new Set(['ferreiro', 'herbalismo', 'cozinheiro']);
+    const antesMat = erros;
+    for (const [id, m] of Object.entries(mats)) {
+      const ondeMat = `data/materiais-regiao.json (${id})`;
+      if (!m.nome) erro(`${ondeMat}: sem "nome"`);
+      if (m.grupo !== 'regra' && m.grupo !== 'bioma') erro(`${ondeMat}: "grupo" deve ser "regra" ou "bioma"`);
+      if (m.grupo === 'regra' && !(m.regras && m.regras.length)) erro(`${ondeMat}: regra sem "regras"`);
+      if (m.grupo === 'bioma') {
+        if (!(m.materiais && m.materiais.length)) erro(`${ondeMat}: bioma sem "materiais"`);
+        for (const [i, it] of (m.materiais || []).entries()) {
+          if (!it.nome) erro(`${ondeMat}: material ${i + 1} sem "nome"`);
+          for (const f of (it.ferramentas || [])) {
+            if (!FERRAMENTAS.has(f)) erro(`${ondeMat}: material "${it.nome}" com ferramenta desconhecida "${f}"`);
+          }
+        }
+      }
+    }
+    if (erros === antesMat) ok(`data/materiais-regiao.json: ${Object.keys(mats).length} verbete(s) válidos`);
   }
 
   // 4.1 Trilha sonora: catálogo de climas e URIs de playlist.
@@ -304,7 +330,7 @@ function main() {
     for (const arq of fs.readdirSync(JS_DIR)) {
       if (arq.endsWith('.js')) esperados.push('assets/js/' + arq);
     }
-    esperados.push('data/aventuras.json', 'data/condicoes.json', 'data/eventos-estrada.json', 'data/trilha.json');
+    esperados.push('data/aventuras.json', 'data/condicoes.json', 'data/eventos-estrada.json', 'data/materiais-regiao.json', 'data/trilha.json');
     if (manifest) {
       for (const item of manifest) {
         if (!item.arquivo) continue;

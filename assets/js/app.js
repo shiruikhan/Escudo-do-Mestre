@@ -34,6 +34,7 @@
     { id: 'guia',      rotulo: 'Guia',      sub: 'Regras e referências da aventura' },
     { id: 'condicoes', rotulo: 'Condições', sub: 'Regras das condições 2024' },
     { id: 'eventos',   rotulo: 'Eventos de Estrada', sub: 'Encontros e imprevistos de viagem' },
+    { id: 'materiais', rotulo: 'Materiais de Região', sub: 'Forrageio e materiais por bioma' },
   ];
 
   // Tipos de detalhe que não têm aba própria e pertencem a uma aba existente.
@@ -149,7 +150,7 @@
       if (!r.ok) throw new Error('Arquivo da aventura não encontrado: ' + meta.arquivo);
       return r.json();
     });
-    // Regras globais compartilhadas entre aventuras (condições e eventos de estrada),
+    // Regras globais compartilhadas entre aventuras (condições, eventos de estrada e materiais de região),
     // buscadas em paralelo. Falha de rede é sinalizada em dados.erros para
     // diferenciar "sem itens" de "não carregou".
     dados.erros = {};
@@ -178,6 +179,7 @@
     await Promise.all([
       carregarGlobal('data/condicoes.json', 'condicoes'),
       carregarGlobal('data/eventos-estrada.json', 'eventos'),
+      carregarGlobal('data/materiais-regiao.json', 'materiais'),
       carregarLivro(),
     ]);
     return dados;

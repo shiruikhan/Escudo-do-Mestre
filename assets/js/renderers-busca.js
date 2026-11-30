@@ -59,6 +59,11 @@
     for (const [id, e] of Object.entries(aventura.eventos || {}))
       idx.push({ tipo: 'eventos', id, label: 'Evento', nome: e.nome, sub: e.narrativa,
         campos: [normalizar(e.nome), normalizar(e.narrativa)] });
+    for (const [id, m] of Object.entries(aventura.materiais || {})) {
+      const lista = (m.materiais || []).map(x => x.nome).join(' ');
+      idx.push({ tipo: 'materiais', id, label: 'Materiais de região', nome: m.nome, sub: m.resumo,
+        campos: [normalizar(m.nome), normalizar(m.resumo), normalizar(lista)] });
+    }
     return idx;
   }
 
@@ -216,6 +221,20 @@
         if (e.recompensa) md.push(`**Recompensa:** ${e.recompensa}`);
         if (e.risco) md.push(`**Risco:** ${e.risco}`);
         if (e.nota_dm) md.push(`> 🗒 ${e.nota_dm}`);
+        sep();
+      });
+    }
+
+    const materiais = Object.values(aventura.materiais || {});
+    if (materiais.length) {
+      md.push('## Materiais de Região');
+      materiais.forEach(m => {
+        md.push(`### ${m.nome}`);
+        if (m.resumo) { sep(); md.push(m.resumo); }
+        if (m.teste) md.push(`**Teste de forrageio:** ${m.teste}`);
+        (m.regras || []).forEach(r => md.push(`- **${r.nome}.** ${r.descricao}`));
+        (m.materiais || []).forEach((x, i) => md.push(`${i + 1}. **${x.nome}** (${(x.ferramentas || []).join(', ')}): ${x.nota || ''}`));
+        if (m.nota_dm) md.push(`> 🗒 ${m.nota_dm}`);
         sep();
       });
     }

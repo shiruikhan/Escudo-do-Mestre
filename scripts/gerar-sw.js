@@ -53,7 +53,7 @@ function montarLista() {
   // Dados globais + manifest. trilha.json precisa estar em cache: sem o
   // catálogo de climas a barra de trilha nem chega a ser desenhada, e a
   // decisão de produto é que offline ela apareça desabilitada, não que suma.
-  assets.push('data/aventuras.json', 'data/condicoes.json', 'data/eventos-estrada.json', 'data/trilha.json');
+  assets.push('data/aventuras.json', 'data/condicoes.json', 'data/eventos-estrada.json', 'data/materiais-regiao.json', 'data/trilha.json');
 
   // Aventuras referenciadas no manifest (fonte de verdade: data/aventuras.json)
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'aventuras.json'), 'utf-8'));

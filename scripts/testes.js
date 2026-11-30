@@ -28,7 +28,7 @@ const sandbox = {
 sandbox.window = sandbox; // window === globalThis do sandbox
 vm.createContext(sandbox);
 
-for (const f of ['utils.js', 'marcadores.js', 'renderers-core.js', 'renderers-livro.js', 'renderers-busca.js', 'renderers-combate.js']) {
+for (const f of ['utils.js', 'marcadores.js', 'renderers-core.js', 'renderers-livro.js', 'renderers-materiais.js', 'renderers-busca.js', 'renderers-combate.js']) {
   vm.runInContext(fs.readFileSync(JS(f), 'utf-8'), sandbox, { filename: f });
 }
 
@@ -229,6 +229,42 @@ teste('lista de combate renderiza combatentes ordenados por iniciativa',
   teste('Livro: capítulos entram na busca sem marcadores crus',
     R.construirIndice(avLivro).some(e => e.tipo === 'livro' && e.campos.join(' ').includes('sildar hallwinter') && !e.campos.join(' ').includes('npc:')));
   teste('Livro: aventura sem livro mostra mensagem vazia', R.listas.livro(aventura).includes('Nenhum livro'));
+}
+
+// ---------- Materiais de região ----------
+{
+  const matAv = Object.assign({}, aventura, {
+    materiais: {
+      'como-forragear': { grupo: 'regra', nome: 'Como forragear', icone: '🧭', resumo: 'Regras de coleta',
+        regras: [{ nome: 'Resultado', descricao: 'Um sucesso rende 1d4 porções.' }], nota_dm: 'Nota <b>do</b> Mestre.' },
+      floresta: { grupo: 'bioma', nome: 'Floresta', icone: '🌲', resumo: 'Ervas e madeira', teste: 'Sabedoria (Sobrevivência) CD 10',
+        materiais: [
+          { nome: 'Ervas medicinais', ferramentas: ['herbalismo'], nota: 'Base de poções.' },
+          { nome: 'Mel silvestre', ferramentas: ['cozinheiro', 'herbalismo'], nota: 'Conserva ervas.' },
+        ] },
+    },
+  });
+  const lista = R.listas.materiais(matAv);
+  teste('Materiais: lista separa regras e biomas',
+    lista.includes('Como forragear') && lista.includes('Floresta') && lista.includes('data-tipo="materiais"') && lista.includes('Biomas'));
+  const det = R.detalhes.materiais(matAv, 'floresta');
+  teste('Materiais: bioma lista os materiais numerados com a ferramenta',
+    det.includes('1. Ervas medicinais.') && det.includes('2. Mel silvestre.') && det.includes('Herbalismo') && det.includes('Cozinha, Herbalismo'));
+  teste('Materiais: bioma mostra o teste e rola 1dN conforme o número de materiais',
+    det.includes('Sabedoria (Sobrevivência) CD 10') && det.includes('data-faces="2"'));
+  const reg = R.detalhes.materiais(matAv, 'como-forragear');
+  teste('Materiais: regra mostra dado clicável e escapa a nota do Mestre',
+    reg.includes('class="dice-link"') && reg.includes('&lt;b&gt;do&lt;/b&gt;') && !reg.includes('<b>do</b>'));
+  teste('Materiais: id desconhecido e lista vazia têm mensagem',
+    R.detalhes.materiais(matAv, 'nada').includes('não encontrado') && R.listas.materiais(aventura).includes('Nenhum material'));
+  teste('Materiais: falha de carga mostra aviso de conexão',
+    R.listas.materiais(Object.assign({}, aventura, { erros: { materiais: true } })).includes('conexão'));
+  const idxMat = R.construirIndice(matAv).filter(e => e.tipo === 'materiais');
+  teste('Materiais: entram na busca, inclusive pelo nome do material',
+    idxMat.length === 2 && idxMat.some(e => e.campos.join(' ').includes('ervas medicinais')));
+  const mdExp = R.exportarMarkdown(matAv);
+  teste('Materiais: exportação Markdown inclui biomas e regras',
+    mdExp.includes('## Materiais de Região') && mdExp.includes('### Floresta') && mdExp.includes('1. **Ervas medicinais**'));
 }
 
 console.log('');

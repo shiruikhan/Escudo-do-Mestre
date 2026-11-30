@@ -13,6 +13,7 @@ O **Escudo do Mestre** substitui o escudo físico e os PDFs pesados durante a me
 - Fichas de monstros (bloco de estatísticas D&D 2024)
 - Fichas rápidas de NPCs (localização, motivação, segredos)
 - Itens mágicos e itens de missão
+- Materiais de região (aba "Mais"): regras de forrageio e tabela d6 de materiais por bioma (floresta, montanha e mina, região fria, pântano e caverna), usados no crafting da mesa
 - Ganchos de aventura e rumores
 - Rastreador de missões (Disponível / Em Andamento / Concluída) — status alterável na tela, salvo no aparelho
 - Rastreador de combate (aba ⚔️): ordem de iniciativa, turnos, rodadas e PV por combatente
@@ -69,11 +70,13 @@ escudo-do-mestre/
 │       ├── renderers-locais.js           # Locais
 │       ├── renderers-livro.js            # Livro da aventura (Markdown → capítulos)
 │       ├── renderers-condicoes-eventos.js # Condições e Eventos de Estrada
+│       ├── renderers-materiais.js        # Materiais de Região (forrageio e biomas)
 │       ├── renderers-busca.js            # Índice de busca e exportação Markdown
 │       ├── spotify.js                    # Cliente da Spotify Web API (PKCE, sem backend)
 │       └── trilha.js                     # Barra fixa de trilha sonora
 ├── data/
 │   ├── aventuras.json      # Índice de aventuras disponíveis
+│   ├── materiais-regiao.json # Materiais de região por bioma + regras de forrageio (global)
 │   ├── trilha.json         # Catálogo de climas da trilha sonora
 │   └── aventuras/
 │       ├── dragao-espiral-gelo.json   # Dados completos da aventura

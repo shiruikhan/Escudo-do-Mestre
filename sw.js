@@ -15,7 +15,7 @@
 
 'use strict';
 
-const CACHE_VERSION = 'v17';
+const CACHE_VERSION = 'v18';
 const CACHE_NAME = 'escudo-do-mestre-' + CACHE_VERSION;
 
 const CORE_ASSETS = [
@@ -36,6 +36,7 @@ const CORE_ASSETS = [
   'assets/js/renderers-ganchos-missoes.js',
   'assets/js/renderers-livro.js',
   'assets/js/renderers-locais.js',
+  'assets/js/renderers-materiais.js',
   'assets/js/renderers-npcs-itens.js',
   'assets/js/spotify.js',
   'assets/js/trilha.js',
@@ -57,6 +58,7 @@ const CORE_ASSETS = [
   'data/aventuras.json',
   'data/condicoes.json',
   'data/eventos-estrada.json',
+  'data/materiais-regiao.json',
   'data/trilha.json',
   'data/aventuras/dragao-espiral-gelo.json',
   'data/aventuras/mina-perdida-phandelver.json',

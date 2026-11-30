@@ -1,0 +1,81 @@
+{
+  "como-forragear": {
+    "grupo": "regra",
+    "nome": "Como forragear",
+    "icone": "🧭",
+    "resumo": "Regras de coleta de materiais de região: teste, CD e quanto cada porção abate",
+    "regras": [
+      { "nome": "Quem pode", "descricao": "Qualquer personagem, sem ferramenta. Forragear é livre e acontece durante a viagem ou um descanso." },
+      { "nome": "Teste", "descricao": "Sabedoria (Sobrevivência): CD 10 em locais comuns e CD 15 em locais hostis (gelo profundo, pântano fechado, caverna sem luz)." },
+      { "nome": "Resultado", "descricao": "Um sucesso rende 1d4 porções de material do bioma. O Mestre escolhe o que aparece ou rola 1d6 na tabela do bioma. Falha não rende nada." },
+      { "nome": "Efeito na fabricação", "descricao": "Cada porção abate 5% do custo de matéria-prima, somando com as partes de criatura até o limite de 100%. Material de região não abate tempo: a qualidade dele é Padrão." },
+      { "nome": "Armazenamento", "descricao": "Os materiais não estragam e não há limite de tipos. A mesa não controla peso: o jogador só anota o que tem." },
+      { "nome": "Ferramenta que serve", "descricao": "Ferreiro: minério, carvão, madeira e pedra. Herbalismo: ervas, resinas, fungos e musgos. Cozinha: frutos, cogumelos, mel e sal. Em dúvida, o Mestre decide se o material serve à ferramenta." }
+    ],
+    "nota_dm": "A lista de cada bioma é uma sugestão inicial. Troque, some ou crie materiais conforme o que a campanha mostrar. A mesma regra vale no app Forja dos Sonhos, onde o jogador registra as porções como \"Material de região\"."
+  },
+  "floresta": {
+    "grupo": "bioma",
+    "nome": "Floresta",
+    "icone": "🌲",
+    "resumo": "Ervas, resina, madeira de qualidade e frutos",
+    "teste": "Sabedoria (Sobrevivência) CD 10; CD 15 em mata fechada ou à noite",
+    "materiais": [
+      { "nome": "Ervas medicinais", "ferramentas": ["herbalismo"], "nota": "Folhas e raízes de uso comum. Base de poções e kits de curandeiro." },
+      { "nome": "Resina de pinheiro", "ferramentas": ["herbalismo"], "nota": "Pegajosa e aromática. Serve de aglutinante para unguentos e velas." },
+      { "nome": "Madeira de qualidade", "ferramentas": ["ferreiro"], "nota": "Galhos retos e secos para cabos, hastes e empunhaduras." },
+      { "nome": "Cogumelos comestíveis", "ferramentas": ["cozinheiro"], "nota": "Seguros e nutritivos, bons em ensopados e rações." },
+      { "nome": "Frutos silvestres", "ferramentas": ["cozinheiro"], "nota": "Doces e perecíveis só na aparência: nesta mesa não estragam." },
+      { "nome": "Mel silvestre", "ferramentas": ["cozinheiro", "herbalismo"], "nota": "Conserva ervas e adoça as rações." }
+    ],
+    "nota_dm": "Na campanha: Acampamento dos Lenhadores, Cabana de Caça de Falcon, Mansão do Bosque e as matas ao redor de Phandalin."
+  },
+  "montanha-e-mina": {
+    "grupo": "bioma",
+    "nome": "Montanha e mina",
+    "icone": "⛰️",
+    "resumo": "Minério de ferro, carvão, cristais e pedra",
+    "teste": "Sabedoria (Sobrevivência) CD 10; CD 15 em galerias abandonadas ou instáveis",
+    "materiais": [
+      { "nome": "Minério de ferro", "ferramentas": ["ferreiro"], "nota": "Pedra pesada e avermelhada, pronta para a forja." },
+      { "nome": "Carvão", "ferramentas": ["ferreiro"], "nota": "Combustível de forja. Rende calor constante." },
+      { "nome": "Cristais brutos", "ferramentas": ["ferreiro"], "nota": "Quartzo e afins. Servem de engaste ou de enfeite em armas e armaduras." },
+      { "nome": "Pedra de amolar", "ferramentas": ["ferreiro"], "nota": "Afia lâminas e acaba o gume de armas novas." },
+      { "nome": "Sal de rocha", "ferramentas": ["cozinheiro"], "nota": "Tempera e conserva carnes." },
+      { "nome": "Musgo de rocha", "ferramentas": ["herbalismo"], "nota": "Cresce nas frestas úmidas. Usado em emplastros." }
+    ],
+    "nota_dm": "Na campanha: Mina de Ouro no Pé da Montanha, Escavação dos Anões e Axeholm."
+  },
+  "regiao-fria": {
+    "grupo": "bioma",
+    "nome": "Região fria",
+    "icone": "❄️",
+    "resumo": "Gelo conservante, musgos raros e minério gelado",
+    "teste": "Sabedoria (Sobrevivência) CD 15; CD 10 só em abrigo ou perto de uma fogueira",
+    "materiais": [
+      { "nome": "Gelo conservante", "ferramentas": ["cozinheiro"], "nota": "Gelo que não derrete com facilidade. Mantém carnes e poções frescas." },
+      { "nome": "Musgos raros", "ferramentas": ["herbalismo"], "nota": "Crescem sob a neve. Base de tônicos contra o frio." },
+      { "nome": "Minério gelado", "ferramentas": ["ferreiro"], "nota": "Metal de brilho azulado, frio ao toque. Bom para lâminas." },
+      { "nome": "Liquens glaciais", "ferramentas": ["herbalismo"], "nota": "Colhidos nas pedras expostas ao vento. Rendem infusões." },
+      { "nome": "Bagas de geada", "ferramentas": ["cozinheiro"], "nota": "Duras e azedas, ficam doces depois de cozidas." },
+      { "nome": "Água de degelo pura", "ferramentas": ["herbalismo"], "nota": "Limpa e muito fria. Serve de base para poções." }
+    ],
+    "nota_dm": "Na campanha: a Fortaleza da Espiral de Gelo e as encostas geladas da montanha."
+  },
+  "pantano-e-caverna": {
+    "grupo": "bioma",
+    "nome": "Pântano e caverna",
+    "icone": "🕳️",
+    "resumo": "Fungos, cogumelos, lodo alquímico e turfa",
+    "teste": "Sabedoria (Sobrevivência) CD 10; CD 15 em cavernas profundas e sem luz",
+    "materiais": [
+      { "nome": "Fungos luminosos", "ferramentas": ["herbalismo"], "nota": "Brilham de leve no escuro. Rendem pigmentos e velas." },
+      { "nome": "Cogumelos de caverna", "ferramentas": ["cozinheiro"], "nota": "Carnudos e terrosos. Substituem carne em rações." },
+      { "nome": "Lodo alquímico", "ferramentas": ["herbalismo"], "nota": "Barro escuro de água parada. Entra em misturas e unguentos." },
+      { "nome": "Turfa", "ferramentas": ["ferreiro"], "nota": "Combustível barato, de queima lenta." },
+      { "nome": "Cristais de salitre", "ferramentas": ["herbalismo"], "nota": "Crescem nas paredes úmidas. Usados em conservantes." },
+      { "nome": "Raízes de pântano", "ferramentas": ["herbalismo", "cozinheiro"], "nota": "Fibrosas, boas para infusões e caldos." }
+    ],
+    "nota_dm": "Na campanha: Gruta dos Gnomos e as cavernas sob as ruínas."
+  }
+}
