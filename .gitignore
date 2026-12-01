@@ -30,3 +30,6 @@ docs/assets/*.pdf
 *.log
 *.tmp
 *.bak
+
+# Originais PNG das ilustrações (só os JPGs otimizados vão para o repo)
+assets/img/**/*.png
