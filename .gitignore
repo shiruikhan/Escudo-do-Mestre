@@ -33,3 +33,6 @@ docs/assets/*.pdf
 
 # Originais PNG das ilustrações (só os JPGs otimizados vão para o repo)
 assets/img/**/*.png
+
+# Versões finais com transparência (as que o livro usa)
+!assets/img/torre-nas-brumas/*-t.png

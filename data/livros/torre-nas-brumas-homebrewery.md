@@ -1,5 +1,5 @@
 {{wide
-![Capa](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/c-01.webp){width:60%,display:block,margin-left:auto,margin-right:auto}
+![Capa](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/c-01-t.png){width:60%,display:block,margin-left:auto,margin-right:auto}
 }}
 
 # A TORRE NAS BRUMAS
@@ -26,7 +26,7 @@ Agora Vessaly está se apagando, inclusive para si mesma. Para não sumir, ela p
 
 E alguém quer muito esse lugar: Robin, a antiga maga do grupo, que voltou como necromante.
 {{wide
-![Capítulo 1 — Visão Geral](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/i-01.webp){width:75%,display:block,margin-left:auto,margin-right:auto}
+![Capítulo 1 — Visão Geral](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/i-01-t.png){width:75%,display:block,margin-left:auto,margin-right:auto}
 }}
 
 ## Resumo da aventura
@@ -72,7 +72,7 @@ Vessaly foi uma arquimaga poderosíssima, mas o que a movia nunca foi o poder em
 ## O ritual da lembrança eterna
 }}
 {{wide
-![O ritual da lembrança eterna](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/i-02.webp){width:100%}
+![O ritual da lembrança eterna](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/i-02-t.png){width:100%}
 }}
 {{wide
 Vessaly não inventou o ritual: ela o copiou. Estudando relatos sobre **Baróvia**, um vale inteiro cercado por brumas, governado por um senhor que nunca morre, ela concluiu que os Poderes Sombrios não punem, eles **preservam**. Se um reino inteiro pode ser lembrado para sempre, uma torre também pode. Basta alimentá-la.
@@ -128,7 +128,7 @@ Esta seção amarra os acontecimentos das sessões anteriores à história da to
 :
 ## Vessaly, a Arquimaga do Limiar
 :
-![Vessaly, a Arquimaga do Limiar](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/p-01.webp){width:90%,display:block,margin-left:auto,margin-right:auto}
+![Vessaly, a Arquimaga do Limiar](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/p-01-t.png){width:90%,display:block,margin-left:auto,margin-right:auto}
 
 **Aparência.** Alta, de cabelos prateados que se desfazem em névoa nas pontas. O rosto parece um pouco diferente cada vez que alguém desvia o olhar. As vestes são bordadas com nomes, e os fios se desfazem enquanto ela anda.
 **Personalidade.** Educada, curiosa e terrivelmente solitária. Trata os personagens como convidados, não como inimigos. Faz perguntas pessoais o tempo todo, porque memórias alheias são a única coisa que a esquenta.
@@ -148,7 +148,7 @@ Ficha: Vessaly, Arquimaga (ver Capítulo 10).
 :::
 ## Robin, a Necromante
 :
-![Robin, a Necromante](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/p-02.webp){width:90%,display:block,margin-left:auto,margin-right:auto}
+![Robin, a Necromante](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/p-02-t.png){width:90%,display:block,margin-left:auto,margin-right:auto}
 
 **Quem é.** A antiga maga do grupo, hoje NPC. A jogadora dela não saiu da mesa: trocou de personagem e agora joga com a Fenna. Converse com ela antes de transformar Robin em vilã, e considere dar à Fenna um papel especial nas cenas com Robin. Deixou o grupo na Mina dos Lambisratos e volta depois do dragão, completamente diferente.
 **O que mudou.** Robin seguiu as visões da carta Tarokka até a necromancia. Para ela, levantar os mortos é uma forma de mantê-los lembrados, e na lógica da torre isso é poder. Ela monta o Cavalo Esqueleto de Robin, reconstruído do pó que o grupo deixou para trás na Colina do Dragão. É a prova visível de que montaria morta-viva é coisa de vilão.
@@ -165,7 +165,7 @@ Fichas: Robin, a Necromante e Morto de Robin (ver Capítulo 10).
 :
 ## Alicent, a Primeira Candidata
 :
-![Alicent, a Primeira Candidata](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/p-03.webp){width:90%,display:block,margin-left:auto,margin-right:auto}
+![Alicent, a Primeira Candidata](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/p-03-t.png){width:90%,display:block,margin-left:auto,margin-right:auto}
 **Quem é.** A personagem que as brumas levaram quando a jogadora deixou a mesa. Paladina da Devoção, nascida numa família extremamente influente. Por orgulho, convenceu o pai a expulsar uma família humilde por uma ofensa ao nome dela. Anos depois, encontrou a filha dessa família vivendo na miséria, abandonou título, casa e herança e fez o juramento: honra, coragem e honestidade. A arte dela sempre "faltava emoção". **[preencher: aparência e o que os 2 personagens que lembram dela sabem.]**
 **Por que recusou ser herdeira.** Vessaly ofereceu o que a Alicent jovem mais queria: um nome lembrado para sempre. A Alicent de hoje recusou: "Meu nome já destruiu gente demais."
 **O que aconteceu.** Vessaly a escolheu primeiro. Alicent recusou ser âncora e, em vez de descartá-la, a torre a guardou. Desde então, ela se apaga um pouco a cada dia que alguém deixa de pensar nela.
@@ -176,9 +176,9 @@ Fichas: Robin, a Necromante e Morto de Robin (ver Capítulo 10).
 }}
 Ficha da forma corrompida: Alicent Esvaziada (ver Capítulo 10).
 ## Personagens secundários
-![Porteiro Sem Rosto](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/p-04.webp){width:90%}
+![Porteiro Sem Rosto](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/p-04-t.png){width:90%}
 **Porteiro Sem Rosto.** Guarda o Saguão do Limiar, explica as regras e cobra o pedágio de uma lembrança. Já foi um visitante.
-![Bibliotecário](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/p-05.webp){width:90%}
+![Bibliotecário](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/p-05-t.png){width:90%}
 
 **Bibliotecário.** Criatura de um olho só que cataloga cada pessoa que a torre devorou. Troca informação por segredos ditos em voz alta.
 
@@ -198,7 +198,7 @@ A torre é um Domínio do Pavor menor. Por fora, é uma torre de pedra comum, en
 ## A escada infinita
 }}
 
-![A escada infinita](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/i-04.webp){width:90%}
+![A escada infinita](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/i-04-t.png){width:90%}
 :
 Os andares são ligados por uma única escadaria em espiral. Ela sobe para sempre até que a **chave** do andar atual seja resolvida. Por isso ninguém sabe em que andar Vessaly está. Só depois de resolver a chave a escada leva ao próximo andar.
 
@@ -217,7 +217,7 @@ Descer é possível, mas sempre leva ao Saguão do Limiar e atrai os Cães da Br
 
 ## Âncoras de memória
 :
-![Âncoras de memória](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/i-05.webp){width:70%}
+![Âncoras de memória](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/i-05-t.png){width:70%}
 
 :
 Antes de entrar na torre, cada jogador escreve **3 Âncoras**: memórias importantes do personagem, em uma frase cada. Exemplo: "O dia em que meu pai me ensinou a pescar."
@@ -288,7 +288,7 @@ Antes da aventura começar, ainda dentro de Dragão da Espiral de Gelo, plante e
 ## Colina do Dragão: o cavalo esqueleto
 }}
 {{wide
-![Colina do Dragão: o cavalo esqueleto](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/i-07.webp){width:100%}
+![Colina do Dragão: o cavalo esqueleto](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/i-07-t.png){width:100%}
 }}
 
 **O que aconteceu na mesa.** Robin apareceu no túmulo, "reviveu" o cavalo esqueleto e disse que voltaria para buscá-lo. Quando o grupo retirou a espada, o cavalo virou pó. Ele cumpriu a função e o grupo não ganha montaria.
@@ -321,7 +321,7 @@ Poucos dias depois da vitória contra o dragão branco, os mortos da região mar
 ## O cerco silencioso
 }}
 {{wide
-![O cerco silencioso](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/i-08.webp){width:100%}
+![O cerco silencioso](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/i-08-t.png){width:100%}
 }}
 
 {{descriptive
@@ -390,7 +390,7 @@ Um dia e meio de caminhada até o lugar onde o grupo achou estar o Moinho de Ada
 }}
 ## A torre surge
 
-![A torre surge](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/i-10.webp){width:100%}
+![A torre surge](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/i-10-t.png){width:100%}
 
 {{descriptive
 A névoa sobe do chão quando o sol se põe, primeiro na altura dos tornozelos, depois dos joelhos. Quando chega à altura dos olhos, vocês percebem que ela não está em toda parte: ela gira em volta de um ponto. E, no centro, onde ontem havia só capim, há uma torre de pedra escura, alta demais para o tamanho da base. Vocês já estiveram aqui. Agora vocês lembram.
@@ -419,7 +419,7 @@ Cada andar é uma memória roubada de alguém que a torre devorou. Todos têm um
 ## Andar 1 — Saguão do Limiar
 }}
 {{wide
-![Andar 1 — Saguão do Limiar](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/a-01.webp){width:100%}
+![Andar 1 — Saguão do Limiar](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/a-01-t.png){width:100%}
 }}
 
 **Tipo:** social · **Memória de:** um porteiro de hotel que esqueceu de ir para casa.
@@ -437,7 +437,7 @@ Porteiro Sem Rosto explica as regras da torre (o que entrar e sair significam, q
 ## Andar 2 — Biblioteca dos Nomes
 
 
-![Andar 2 — Biblioteca dos Nomes](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/a-02.webp){width:100%}
+![Andar 2 — Biblioteca dos Nomes](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/a-02-t.png){width:100%}
 }}
 
 **Tipo:** puzzle · **Memória de:** uma bibliotecária que catalogou a própria cidade antes de ela ser esquecida.
@@ -467,7 +467,7 @@ Cada livro é uma pessoa que a torre devorou. Bibliotecário cuida de tudo e tro
 ## Andar 3 — O Baile Parado
 
 
-![Andar 3 — O Baile Parado](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/a-03.webp){width:100%}
+![Andar 3 — O Baile Parado](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/a-03-t.png){width:100%}
 }}
 
 **Tipo:** social/combate · **Memória de:** uma família nobre que dançou na noite em que foi esquecida.
@@ -485,7 +485,7 @@ Um salão de baile em plena valsa, congelado no meio de um passo. Dezenas de con
 ## Andar 4 — A Vila Afogada
 
 
-![Andar 4 — A Vila Afogada](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/a-04.webp){width:100%}
+![Andar 4 — A Vila Afogada](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/a-04-t.png){width:100%}
 }}
 
 **Tipo:** exploração/combate · **Memória de:** uma vila de pescadores engolida pelo mar.
@@ -505,7 +505,7 @@ Casas de madeira com água até as janelas. Barcos presos nos telhados. Um sino 
 ## Andar 5 — Jardim da Lareira
 
 
-![Andar 5 — Jardim da Lareira](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/a-05.webp){width:100%}
+![Andar 5 — Jardim da Lareira](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/a-05-t.png){width:100%}
 }}
 
 **Tipo:** descanso · **Memória de:** a casa de infância de Vessaly, a única que ela ainda guarda.
@@ -531,7 +531,7 @@ O único lugar seguro da torre. Descanso longo aqui não rasga Âncoras.
 ## Andar 6 — Salão dos Espelhos
 
 
-![Andar 6 — Salão dos Espelhos](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/a-06.webp){width:100%}
+![Andar 6 — Salão dos Espelhos](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/a-06-t.png){width:100%}
 }}
 
 **Tipo:** pessoal · **Memória de:** o próprio grupo.
@@ -553,7 +553,7 @@ Cada personagem enfrenta seu Reflexo, a versão de si que a torre quer criar a p
 ## Andar 7 — O Ossuário de Robin
 
 
-![Andar 7 — O Ossuário de Robin](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/a-07.webp){width:60%}
+![Andar 7 — O Ossuário de Robin](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/a-07-t.png){width:60%}
 }}
 
 **Tipo:** chefe · **Memória de:** nenhuma. Robin construiu este andar com os próprios mortos.
@@ -581,7 +581,7 @@ Ossos empilhados até formar colunas, arcos, uma escada. No alto, sentada no cav
 ## Andar 8 — Quarto de Alicent
 
 
-![Andar 8 — Quarto de Alicent](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/a-08.webp){width:100%}
+![Andar 8 — Quarto de Alicent](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/a-08-t.png){width:100%}
 }}
 
 **Tipo:** clímax emocional · **Memória de:** Alicent. **[preencher: a memória mais forte dela, como um quarto, uma estrada ou uma taverna.]**
@@ -606,7 +606,7 @@ Se Alicent cair a 0 PV antes disso, ela não morre: se desfaz em bruma e reapare
 
 ## Vessaly revelada
 
-![Vessaly revelada](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/o-01.webp){width:90%}
+![Vessaly revelada](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/o-01-t.png){width:90%}
 
 
 {{descriptive
@@ -643,7 +643,7 @@ O final depende do que o grupo fizer com o Coração e com a oferta de Vessaly.
 ## Epílogo
 
 
-![Epílogo](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/o-02.webp){width:100%}
+![Epílogo](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/o-02-t.png){width:100%}
 
 
 - As memórias roubadas voltam para quem as perdeu. Mostre o momento em que cada jogador "lembra" de Alicent.
@@ -680,14 +680,14 @@ Todas as criaturas usam fichas do Manual dos Monstros 2024 com nova ambientaçã
 
 
 
-![Esquecido](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/s-01.webp){width:23%}
-![Eco](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/s-02.webp){width:23%}
-![Cão da Bruma](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/s-03.webp){width:23%}
-![Convidado de Cera](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/s-04.webp){width:23%}
+![Esquecido](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/s-01-t.png){width:23%}
+![Eco](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/s-02-t.png){width:23%}
+![Cão da Bruma](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/s-03-t.png){width:23%}
+![Convidado de Cera](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/s-04-t.png){width:23%}
 
-![Reflexo](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/s-05.webp){width:23%}
-![Enxame de Traças](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/s-06.webp){width:23%}
-![Morto de Robin](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/s-07.webp){width:23%}
+![Reflexo](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/s-05-t.png){width:23%}
+![Enxame de Traças](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/s-06-t.png){width:23%}
+![Morto de Robin](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/s-07-t.png){width:23%}
 
 
 - **Fome de memória.** Ecos e Traças rasgam Âncoras em vez de reduzir PV máximos.
