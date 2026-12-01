@@ -727,6 +727,18 @@ A anotação antecipa que Vessaly está se apagando, sem dizer isso de forma exp
 
 Use o texto original deixado na mesa. No Ato I, cópias aparecem nas mãos dos mortos, idênticas ao original, com uma única diferença: a última linha está apagada, como se alguém tivesse esquecido de terminar de escrevê-la.
 
+{{descriptive
+Mãe,
+
+Espero que esta carta a encontre em paz, tão plena quanto eu me encontro agora. A saudade me visita a cada anoitecer, e com ela cresce o desejo de lhe contar tudo o que tenho visto, aprendido e vivido. Há tantas histórias que temo não haver papel suficiente para todas elas.
+
+Lembro-me de quando me disse que o lugar onde caminhamos acaba por moldar quem somos. Na época, sorri com a arrogância de quem acreditava ser imutável. Como poderia eu, Alicent, sua estrela, ser transformada por um simples pedaço do mundo? Hoje compreendo a sabedoria escondida em suas palavras.
+
+Vejo em mim a curiosidade insaciável e a mente afiada de Robin, como se sua sede por respostas tivesse despertado algo adormecido em meu próprio coração. Encontro abrigo no cuidado e na fé de Lucius, cuja presença faz até as trilhas mais sombrios parecerem menos ameaçadoras. As canções de Lyrien lembram-me de que a esperança pode florescer mesmo entre ruínas, enquanto seu bom humor torna leves os dias mais pesados. A força de vontade e confiança de Heskan nos trilha por um caminho mais seguro. E Athenns... sua coragem é como aço temperado; estar ao seu lado faz parecer possível enfrentar monstros que outrora eu sequer ousaria encarar.
+
+Creio, de verdade, que este dragão não será capaz de deter nosso grupo. Pela primeira vez em muito tempo, sinto que caminho rumo à redenção. Como se cada passo adiante apagasse, pouco a pouco, as marcas deixadas por
+}}
+
 ## Fragmentos de memória (handouts)
 
 <!-- IMG H-04 · handouts -->
