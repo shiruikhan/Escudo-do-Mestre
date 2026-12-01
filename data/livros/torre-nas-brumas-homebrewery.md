@@ -1,7 +1,8 @@
 <!-- Gerado de torre-nas-brumas.md. Sintaxe Homebrewery V3. Os comentários IMG marcam onde entra cada ilustração (ver plano-ilustracoes.md). -->
 
-<!-- IMG C-01 · capa · página inteira -->
-<div style="margin-top:220px"></div>
+{{wide
+![Capa](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/c-01.jpg){width:60%}
+}}
 
 # A TORRE NAS BRUMAS
 ##### Uma aventura para D&D 5.5e (2024)
@@ -27,7 +28,9 @@ Este livro reúne toda a história, as regras do domínio, os personagens, os an
 
 # Capítulo 1 — Visão Geral
 
-<!-- IMG I-01 · meia página -->
+{{wide
+![Capítulo 1 — Visão Geral](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/i-01.jpg){width:100%}
+}}
 
 ## Premissa
 
@@ -73,7 +76,9 @@ Vessaly foi uma arquimaga poderosíssima, mas o que a movia nunca foi o poder em
 
 ## O ritual da lembrança eterna
 
-<!-- IMG I-02 · meia página -->
+{{wide
+![O ritual da lembrança eterna](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/i-02.jpg){width:100%}
+}}
 
 Vessaly não inventou o ritual: ela o copiou. Estudando relatos sobre **Baróvia**, um vale inteiro cercado por brumas, governado por um senhor que nunca morre, ela concluiu que os Poderes Sombrios não punem, eles **preservam**. Se um reino inteiro pode ser lembrado para sempre, uma torre também pode. Basta alimentá-la.
 
@@ -119,7 +124,9 @@ Esta seção amarra os acontecimentos das sessões anteriores à história da to
 
 ## Vessaly, a Arquimaga do Limiar
 
-<!-- IMG P-01 · página inteira -->
+{{wide
+![Vessaly, a Arquimaga do Limiar](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/p-01.jpg){width:60%}
+}}
 
 **Aparência.** Alta, de cabelos prateados que se desfazem em névoa nas pontas. O rosto parece um pouco diferente cada vez que alguém desvia o olhar. As vestes são bordadas com nomes, e os fios se desfazem enquanto ela anda.
 
@@ -143,7 +150,9 @@ Ficha: Vessaly, Arquimaga (ver Capítulo 10).
 
 ## Robin, a Necromante
 
-<!-- IMG P-02 · página inteira -->
+{{wide
+![Robin, a Necromante](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/p-02.jpg){width:60%}
+}}
 
 **Quem é.** A antiga maga do grupo, hoje NPC. A jogadora dela não saiu da mesa: trocou de personagem e agora joga com a Fenna. Converse com ela antes de transformar Robin em vilã, e considere dar à Fenna um papel especial nas cenas com Robin. Deixou o grupo na Mina dos Lambisratos e volta depois do dragão, completamente diferente.
 
@@ -165,7 +174,9 @@ Fichas: Robin, a Necromante e Morto de Robin (ver Capítulo 10).
 
 ## Alicent, a Primeira Candidata
 
-<!-- IMG P-03 · página inteira -->
+{{wide
+![Alicent, a Primeira Candidata](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/p-03.jpg){width:60%}
+}}
 
 **Quem é.** A personagem que as brumas levaram quando a jogadora deixou a mesa. Paladina da Devoção, nascida numa família extremamente influente. Por orgulho, convenceu o pai a expulsar uma família humilde por uma ofensa ao nome dela. Anos depois, encontrou a filha dessa família vivendo na miséria, abandonou título, casa e herança e fez o juramento: honra, coragem e honestidade. A arte dela sempre "faltava emoção". **[preencher: aparência e o que os 2 personagens que lembram dela sabem.]**
 
@@ -185,9 +196,13 @@ Ficha da forma corrompida: Alicent Esvaziada (ver Capítulo 10).
 
 ## Personagens secundários
 
-<!-- IMG P-04 · vinheta -->
+{{wide
+![Personagens secundários](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/p-04.jpg){width:35%}
+}}
 
-<!-- IMG P-05 · vinheta -->
+{{wide
+![Personagens secundários](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/p-05.jpg){width:35%}
+}}
 
 - **Porteiro Sem Rosto.** Guarda o Saguão do Limiar, explica as regras e cobra o pedágio de uma lembrança. Já foi um visitante.
 - **Bibliotecário.** Criatura de um olho só que cataloga cada pessoa que a torre devorou. Troca informação por segredos ditos em voz alta.
@@ -206,7 +221,9 @@ A torre é um Domínio do Pavor menor. Por fora, é uma torre de pedra comum, en
 
 ## A escada infinita
 
-<!-- IMG I-04 · página inteira -->
+{{wide
+![A escada infinita](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/i-04.jpg){width:60%}
+}}
 
 Os andares são ligados por uma única escadaria em espiral. Ela sobe para sempre até que a **chave** do andar atual seja resolvida. Por isso ninguém sabe em que andar Vessaly está. Só depois de resolver a chave a escada leva ao próximo andar.
 
@@ -473,7 +490,9 @@ Casas de madeira com água até as janelas. Barcos presos nos telhados. Um sino 
 
 ## Andar 5 — Jardim da Lareira
 
-<!-- IMG A-05 · meia página -->
+{{wide
+![Andar 5 — Jardim da Lareira](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/a-05.jpg){width:100%}
+}}
 
 **Tipo:** descanso · **Memória de:** a casa de infância de Vessaly, a única que ela ainda guarda.
 
