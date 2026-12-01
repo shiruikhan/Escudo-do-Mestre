@@ -242,7 +242,9 @@ Descer é possível, mas sempre leva ao Saguão do Limiar e atrai os Cães da Br
 
 ## Âncoras de memória
 
-<!-- IMG I-05 · vinheta -->
+{{wide
+![Âncoras de memória](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/i-05.jpg){width:35%}
+}}
 
 Antes de entrar na torre, cada jogador escreve **3 Âncoras**: memórias importantes do personagem, em uma frase cada. Exemplo: "O dia em que meu pai me ensinou a pescar."
 
@@ -299,7 +301,9 @@ Antes da aventura começar, ainda dentro de Dragão da Espiral de Gelo, plante e
 
 ## Colina do Dragão: o cavalo esqueleto
 
-<!-- IMG I-07 · meia página -->
+{{wide
+![Colina do Dragão: o cavalo esqueleto](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/i-07.jpg){width:100%}
+}}
 
 **O que aconteceu na mesa.** Robin apareceu no túmulo, "reviveu" o cavalo esqueleto e disse que voltaria para buscá-lo. Quando o grupo retirou a espada, o cavalo virou pó. Ele cumpriu a função e o grupo não ganha montaria.
 
@@ -329,7 +333,9 @@ Poucos dias depois da vitória contra o dragão branco, os mortos da região mar
 
 ## O cerco silencioso
 
-<!-- IMG I-08 · meia página -->
+{{wide
+![O cerco silencioso](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/i-08.jpg){width:100%}
+}}
 
 {{descriptive
 Eles chegam ao amanhecer, sem pressa. Mineiros com a picareta ainda na mão, lenhadores de machado ao ombro, gente que vocês ajudaram a enterrar. Nenhum deles ataca. Eles param na beira das estradas, em fila, e começam a falar ao mesmo tempo, com a mesma voz: "Na noite das brumas, a torre se abre. Venham, ou eu continuo."
@@ -393,7 +399,9 @@ Um dia e meio de caminhada até o lugar onde o grupo achou estar o Moinho de Ada
 
 ## A torre surge
 
-<!-- IMG I-10 · página inteira -->
+{{wide
+![A torre surge](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/i-10.jpg){width:60%}
+}}
 
 {{descriptive
 A névoa sobe do chão quando o sol se põe, primeiro na altura dos tornozelos, depois dos joelhos. Quando chega à altura dos olhos, vocês percebem que ela não está em toda parte: ela gira em volta de um ponto. E, no centro, onde ontem havia só capim, há uma torre de pedra escura, alta demais para o tamanho da base. Vocês já estiveram aqui. Agora vocês lembram.
@@ -422,7 +430,9 @@ Cada andar é uma memória roubada de alguém que a torre devorou. Todos têm um
 
 ## Andar 1 — Saguão do Limiar
 
-<!-- IMG A-01 · meia página -->
+{{wide
+![Andar 1 — Saguão do Limiar](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/a-01.jpg){width:100%}
+}}
 
 **Tipo:** social · **Memória de:** um porteiro de hotel que esqueceu de ir para casa.
 
@@ -436,7 +446,9 @@ Porteiro Sem Rosto explica as regras da torre (o que entrar e sair significam, q
 
 ## Andar 2 — Biblioteca dos Nomes
 
-<!-- IMG A-02 · meia página -->
+{{wide
+![Andar 2 — Biblioteca dos Nomes](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/a-02.jpg){width:100%}
+}}
 
 **Tipo:** puzzle · **Memória de:** uma bibliotecária que catalogou a própria cidade antes de ela ser esquecida.
 
@@ -460,7 +472,9 @@ Cada livro é uma pessoa que a torre devorou. Bibliotecário cuida de tudo e tro
 
 ## Andar 3 — O Baile Parado
 
-<!-- IMG A-03 · meia página -->
+{{wide
+![Andar 3 — O Baile Parado](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/a-03.jpg){width:100%}
+}}
 
 **Tipo:** social/combate · **Memória de:** uma família nobre que dançou na noite em que foi esquecida.
 
@@ -474,7 +488,9 @@ Um salão de baile em plena valsa, congelado no meio de um passo. Dezenas de con
 
 ## Andar 4 — A Vila Afogada
 
-<!-- IMG A-04 · meia página -->
+{{wide
+![Andar 4 — A Vila Afogada](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/a-04.jpg){width:100%}
+}}
 
 **Tipo:** exploração/combate · **Memória de:** uma vila de pescadores engolida pelo mar.
 
@@ -514,7 +530,9 @@ O único lugar seguro da torre. Descanso longo aqui não rasga Âncoras.
 
 ## Andar 6 — Salão dos Espelhos
 
-<!-- IMG A-06 · meia página -->
+{{wide
+![Andar 6 — Salão dos Espelhos](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/a-06.jpg){width:100%}
+}}
 
 **Tipo:** pessoal · **Memória de:** o próprio grupo.
 
@@ -532,7 +550,9 @@ Cada personagem enfrenta seu Reflexo, a versão de si que a torre quer criar a p
 
 ## Andar 7 — O Ossuário de Robin
 
-<!-- IMG A-07 · meia página -->
+{{wide
+![Andar 7 — O Ossuário de Robin](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/a-07.jpg){width:100%}
+}}
 
 **Tipo:** chefe · **Memória de:** nenhuma. Robin construiu este andar com os próprios mortos.
 
@@ -554,7 +574,9 @@ Ossos empilhados até formar colunas, arcos, uma escada. No alto, sentada no cav
 
 ## Andar 8 — Quarto de Alicent
 
-<!-- IMG A-08 · meia página -->
+{{wide
+![Andar 8 — Quarto de Alicent](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/a-08.jpg){width:100%}
+}}
 
 **Tipo:** clímax emocional · **Memória de:** Alicent. **[preencher: a memória mais forte dela, como um quarto, uma estrada ou uma taverna.]**
 
@@ -578,7 +600,9 @@ Se Alicent cair a 0 PV antes disso, ela não morre: se desfaz em bruma e reapare
 
 ## Vessaly revelada
 
-<!-- IMG O-01 · página inteira -->
+{{wide
+![Vessaly revelada](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/o-01.jpg){width:60%}
+}}
 
 {{descriptive
 No topo não há teto: só um céu cinzento, sem estrelas, e uma cúpula de bronze aberta. No centro, uma esfera de névoa do tamanho de uma pessoa gira devagar. É o Coração da Torre. Ao lado dela, Vessaly finalmente olha para vocês, e por um instante tem o rosto de cada pessoa que vocês já esqueceram.
@@ -608,7 +632,9 @@ O final depende do que o grupo fizer com o Coração e com a oferta de Vessaly.
 
 ## Epílogo
 
-<!-- IMG O-02 · vinheta -->
+{{wide
+![Epílogo](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/o-02.jpg){width:35%}
+}}
 
 - As memórias roubadas voltam para quem as perdeu. Mostre o momento em que cada jogador "lembra" de Alicent.
 - Phandalin fica livre dos mortos.
@@ -618,8 +644,6 @@ O final depende do que o grupo fizer com o Coração e com a oferta de Vessaly.
 \page
 
 # Capítulo 10 — Bestiário do Domínio
-
-<!-- IMG S-01 a S-07 · vinhetas, uma por criatura -->
 
 Todas as criaturas usam fichas do Manual dos Monstros 2024 com nova ambientação. As fichas completas ainda estão em desenvolvimento e hoje constam aqui só com a base e o ND sugerido.
 
@@ -640,6 +664,17 @@ Todas as criaturas usam fichas do Manual dos Monstros 2024 com nova ambientaçã
 
 ## Traços comuns do domínio
 
+{{wide
+![Esquecido](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/s-01.jpg){width:23%}
+![Eco](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/s-02.jpg){width:23%}
+![Cão da Bruma](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/s-03.jpg){width:23%}
+![Convidado de Cera](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/s-04.jpg){width:23%}
+
+![Reflexo](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/s-05.jpg){width:23%}
+![Enxame de Traças](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/s-06.jpg){width:23%}
+![Morto de Robin](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/s-07.jpg){width:23%}
+}}
+
 - **Fome de memória.** Ecos e Traças rasgam Âncoras em vez de reduzir PV máximos.
 - **Nascidos da torre.** Criaturas da torre não podem sair dela. Se forem levadas para fora, viram névoa.
 - **Lembrar fere.** Um personagem que diz em voz alta o nome verdadeiro de um Esquecido (escrito na Biblioteca) o deixa Atordoado até o fim do próximo turno.
@@ -650,7 +685,9 @@ Todas as criaturas usam fichas do Manual dos Monstros 2024 com nova ambientaçã
 
 ## A Carta Tarokka
 
-<!-- IMG H-01 · handout -->
+{{wide
+![A Carta Tarokka](https://shiruikhan.github.io/Escudo-do-Mestre/assets/img/torre-nas-brumas/h-01.jpg){width:60%}
+}}
 
 Hoje está com Robin. Qual é a carta ainda está por definir **[preencher]**. Sugestões:
 
