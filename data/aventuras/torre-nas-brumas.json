@@ -23,7 +23,8 @@
       "texto": [
         "A torre é muito maior por dentro do que por fora, e a escada sobe sem fim até a chave de cada andar ser resolvida.",
         "Quem sai da torre sem a permissão de Vessaly (ou sem destruir a âncora) é esquecido por todos e vira um bestiario:esquecido. É a saída narrativa para personagens cujos jogadores deixam a mesa.",
-        "Teletransporte que sairia do andar atual e viagem planar falham dentro da torre: o conjurador chega a outro andar escolhido pelo Mestre e perde uma Âncora."
+        "Teletransporte que sairia do andar atual e viagem planar falham dentro da torre: o conjurador chega a outro andar escolhido pelo Mestre e perde uma Âncora.",
+        "Quem nunca foi marcado pelas brumas (como Fenna e Nói) pode entrar depois que alguém marcado abre a porta, mas a torre o marca na entrada: começa com só 2 Âncoras. A carta Tarokka poupa o portador dessa marca."
       ]
     },
     {
@@ -61,11 +62,10 @@
     {
       "id": "pendencias",
       "titulo": "Pendências de desenvolvimento",
-      "resumo": "Nome da aventura, carta Tarokka, fichas e detalhes de Alicent",
+      "resumo": "Nome da aventura, fichas e detalhes de Alicent",
       "texto": [
         "Definir o nome definitivo da aventura (título atual é provisório).",
-        "Confirmar qual carta Tarokka está com npc:robin (sugestões: O Cavaleiro, As Brumas, A Marionete).",
-        "Preencher dados de npc:alicent: aparência, a memória do andar 8 e o que os 2 jogadores que lembram dela sabem (classe e histórico já definidos).",
+        "Preencher dados de npc:alicent: aparência, detalhes da cena do andar 8 (a expulsão da família humilde) e o que Heskan, Lucius e Athens sabem (classe e histórico já definidos).",
         "Fichas completas do bestiário (hoje só há a base e o ND sugerido).",
         "Revisar a lista de andares da torre e os desfechos possíveis."
       ]
@@ -78,7 +78,7 @@
       "papel": "Senhora do domínio e antagonista central",
       "descricao": "Arquimaga de poder absurdo que arrancou a própria torre do mundo para nunca ser esquecida. Alta, cabelos prateados que se desfazem em névoa nas pontas; o rosto parece um pouco diferente cada vez que alguém desvia o olhar. As vestes são bordadas com nomes que se desfiam sozinhos.",
       "motivacao": "Não ser esquecida. Está se apagando — inclusive para si mesma — e precisa de uma herdeira que vire a nova âncora da torre. Quando o grupo foi puxado pelas brumas ao procurar o Moinho de Adabra, foi ela quem os recebeu usando o rosto de Adabra.",
-      "segredos": "Não inventou o ritual: copiou o que estudou sobre Baróvia (ver itens:tratado-das-brumas). Já não lembra o próprio nome verdadeiro; quem o devolver pode deixá-la descansar sem combate.",
+      "segredos": "Não inventou o ritual: copiou o que estudou sobre Baróvia (ver itens:tratado-das-brumas). Já não lembra o próprio nome verdadeiro, Cewyin Ashmere (pistas na Biblioteca, no Jardim e nos Espelhos); quem o devolver pode deixá-la descansar sem combate.",
       "interacao": "\"Vocês se lembram de mim? Não. Ninguém lembra. É por isso que eu ainda estou aqui.\"",
       "notas_dm": "Fala com o grupo no Jardim da Lareira pelas chamas, sem aparecer. Ficha-base: bestiario:vessaly-arquimaga."
     },
@@ -88,7 +88,7 @@
       "papel": "Ex-integrante do grupo, rival e candidata a herdeira",
       "descricao": "A antiga maga do grupo, removida na Mina de Ouro dos Lambisratos e de volta depois do dragão — completamente diferente. Monta o cavalo esqueleto da Colina do Dragão, que ela reconstruiu do pó.",
       "motivacao": "Acredita (com razão) que existe um ritual de poder ativo na região. Descobriu que o ritual é a torre e quer ser a herdeira. A porta só abre para quem a torre já provou (de quem comeu memórias). A carta Tarokka protegeu a mente de Robin, então a torre nunca a provou e a porta não a reconhece; por isso ela cerca Phandalin com os mortos para obrigar o grupo a ir até lá.",
-      "segredos": "A carta Tarokka (itens:carta-tarokka) é a chave dela: por isso sente a torre, entra nela e descobre a chave de cada andar antes do grupo. Sem a carta, perde a vantagem. Robin nunca esqueceu as brumas: fingiu ter esquecido, como o resto do grupo. Revelação na porta da torre (Ato II): \"Eu nunca esqueci. Só fingi, como vocês.\" Na Colina do Dragão ela prometeu voltar para buscar o cavalo; quando ele virou pó, ela recolheu o pó e o reconstruiu: \"Eu disse que voltaria para buscá-lo. Vocês o quebraram. Eu o consertei.\"",
+      "segredos": "A carta Tarokka (itens:carta-tarokka) é a chave dela: por isso sente a torre, entra nela e descobre a chave de cada andar antes do grupo. Sem a carta, perde a vantagem. Robin nunca esqueceu as brumas: fingiu ter esquecido, como o resto do grupo. Não se lembra de Alicent: tocou a carta de despedida antes de receber a Tarokka. Revelação na porta da torre (Ato II): \"Eu nunca esqueci. Só fingi, como vocês.\" Na Colina do Dragão ela prometeu voltar para buscar o cavalo; quando ele virou pó, ela recolheu o pó e o reconstruiu: \"Eu disse que voltaria para buscá-lo. Vocês o quebraram. Eu o consertei.\"",
       "interacao": "\"Vocês acharam que eu tinha azar. Era a torre me chamando.\"",
       "notas_dm": "Ficha-base: bestiario:robin-necromante. Pode morrer, fugir, ser convencida a se juntar ao grupo ou herdar a torre (gancho para campanha futura)."
     },
@@ -97,7 +97,7 @@
       "local": "Quarto de Alicent (andar 8 da torre)",
       "papel": "Personagem desaparecida; resgate e clímax emocional",
       "descricao": "A personagem que as brumas levaram. Paladina da Devoção, de família extremamente influente: por orgulho fez o pai expulsar uma família humilde por uma ofensa ao nome dela; anos depois encontrou a filha dessa família na miséria, abandonou título e herança e fez o juramento (honra, coragem e honestidade). Sua arte sempre \"faltava emoção\". Foi a primeira candidata de Vessaly a herdeira, resistiu e ficou presa, se apagando aos poucos. [Preencher: aparência.]",
-      "motivacao": "Continuar existindo. Ela só ainda existe porque 2 personagens do grupo se lembram dela. Recusou ser herdeira porque Vessaly ofereceu o que a Alicent jovem mais queria, um nome lembrado para sempre: \"Meu nome já destruiu gente demais.\"",
+      "motivacao": "Continuar existindo. Ela só ainda existe porque Heskan, Lucius e Athens se lembram dela. Recusou ser herdeira porque Vessaly ofereceu o que a Alicent jovem mais queria, um nome lembrado para sempre: \"Meu nome já destruiu gente demais.\"",
       "segredos": "A carta de despedida (itens:carta-de-alicent) foi escrita no instante em que as brumas a levaram — quem a tocou e falhou no teste teve a lembrança dela devorada pela torre.",
       "interacao": "\"Vocês demoraram. Eu já não sei se estou esperando ou se só esqueci de ir embora.\"",
       "notas_dm": "Ficha-base da forma corrompida: bestiario:alicent-esvaziada. O resgate usa as lembranças de quem se lembra dela (ver Livro, Ato III, andar 8)."
@@ -127,7 +127,7 @@
       "nome": "Carta Tarokka",
       "tipo": "Item de Missão (artefato menor)",
       "propriedades": "Não requer sintonização",
-      "efeito": "Fragmento de bruma solidificado. Quem a segura sente a direção da torre, consegue abrir a porta mesmo sem ter sido marcado pelas brumas e descobre a chave de cada andar (1 vez por andar). Custo: sonhos com um castelo distante, e 1 Âncora rasgada no primeiro descanso longo com ela.",
+      "efeito": "É a carta As Brumas (Mists). Fragmento de bruma solidificado. Quem a segura sente a direção da torre, consegue atravessar a porta depois que alguém marcado pelas brumas a abre (mas não abri-la sozinho), sem receber a marca que a torre deixa em quem entra sem ter sido provado e descobre a chave de cada andar (1 vez por andar). Custo: sonhos com um castelo distante, e 1 Âncora rasgada no primeiro descanso longo com ela.",
       "localizacao": "Com npc:robin. Pode ser tomada no Ossuário (andar 7).",
       "historico": "Deixada por uma das brumas numa sessão anterior. É a única carta que falta num baralho Vistani — alguém lá fora sente falta dela. Carta específica a definir."
     },
@@ -142,7 +142,7 @@
       "nome": "Carta de despedida de Alicent",
       "tipo": "Item de Missão (prop)",
       "propriedades": "—",
-      "efeito": "Quem a tocou precisou passar num teste de Sabedoria ou esqueceu npc:alicent (hoje só 2 personagens se lembram). No Ato I, cópias da carta reaparecem nas mãos dos mortos; no Ato II, tocá-la de novo permite um novo teste para recuperar fragmentos da lembrança.",
+      "efeito": "Quem a tocou precisou passar num teste de Sabedoria ou esqueceu npc:alicent (hoje só Heskan, Lucius e Athens se lembram). No Ato I, cópias da carta reaparecem nas mãos dos mortos; no Ato II, tocá-la de novo permite um novo teste para recuperar fragmentos da lembrança.",
       "localizacao": "Com o grupo (original). Cópias com os mortos de npc:robin."
     }
   },
@@ -237,8 +237,8 @@
       "nome": "Phandalin Sitiada",
       "tipo": "Cidade sob cerco (Ato I)",
       "nivel_sugerido": "6",
-      "resumo": "Depois do dragão, os mortos de npc:robin cercam Phandalin sem matar ninguém: só fecham as estradas e repetem a mesma frase. Alguns carregam cópias da itens:carta-de-alicent. O recado é para o grupo: ir à torre na noite das brumas.",
-      "perigos": "Quem tenta sair da cidade é empurrado de volta. Os mortos só lutam se forem atacados ou se alguém tentar romper o cerco.",
+      "resumo": "Depois do dragão, centenas de mortos de npc:robin (a região foi palco de guerras enormes) cercam Phandalin sem matar ninguém: só fecham as estradas e repetem a mesma frase. Alguns carregam cópias da itens:carta-de-alicent. O recado é para o grupo: ir à torre na noite das brumas.",
+      "perigos": "Quem tenta sair da cidade é empurrado de volta. Os mortos só lutam se forem atacados ou se alguém tentar romper o cerco. A lua nova chega em 7 dias; o cerco aperta a cada noite.",
       "conexoes": "Leva à local:torre-nas-brumas, a nordeste, cerca de um dia e meio de caminhada.",
       "encontros": [
         {
@@ -251,7 +251,7 @@
           "area": "Praça",
           "ref": "npc:robin",
           "qtd": 1,
-          "nota": "aparece no fim do ato, montada"
+          "nota": "aparece toda noite como projeção, montada; atacar só a dispersa"
         },
         {
           "area": "Praça",
@@ -272,7 +272,7 @@
         {
           "codigo": "1",
           "nome": "Saguão do Limiar",
-          "texto": "Social. npc:porteiro-sem-rosto explica as regras da torre e cobra o pedágio: cada visitante conta uma lembrança pequena em voz alta. Chave: pagar o pedágio (ou enganá-lo — ele percebe depois e cobra em dobro)."
+          "texto": "Social. npc:porteiro-sem-rosto explica as regras da torre e cobra o pedágio: cada visitante conta uma lembrança pequena em voz alta. Chave: pagar o pedágio (ou enganá-lo — dois andares depois ele aparece na escadaria e cobra 1 Âncora de quem mentiu)."
         },
         {
           "codigo": "2",
@@ -289,28 +289,28 @@
         {
           "codigo": "4",
           "nome": "A Vila Afogada",
-          "texto": "Exploração/combate. A memória de uma vila de pescadores engolida pelo mar. A água sobe a cada rodada. Chave: tocar o sino da capela para que a vila lembre de afundar. npc:robin passou por aqui antes e deixou mortos de emboscada.",
-          "armadilha": "Água sobe 30 cm por rodada a partir do início do combate."
+          "texto": "Exploração/combate. A memória de uma vila de pescadores engolida pelo mar. A água sobe a cada rodada. Chave: tocar o sino da capela para que a vila lembre de afundar. O badalo sumiu: está com o sacristão (um Esquecido) na casa mais funda. npc:robin passou por aqui antes e deixou mortos de emboscada.",
+          "armadilha": "Água sobe 30 cm por rodada a partir do início do combate; criatura Média fica submersa após 3 rodadas (regras de sufocamento)."
         },
         {
           "codigo": "5",
           "nome": "Jardim da Lareira",
-          "texto": "Descanso. O único lugar seguro da torre: descanso longo aqui não rasga Âncoras. npc:vessaly fala com o grupo pelas chamas, sem aparecer, e propõe um acordo. Subida para o nível 8."
+          "texto": "Descanso. O único lugar seguro da torre: descanso longo aqui não rasga Âncoras. npc:vessaly fala com o grupo pelas chamas, sem aparecer, e propõe um acordo. Chave: a canção da lareira (montar os quatro versos do forno, do balanço, do muro e da lareira na ordem de um dia de criança e cantá-los). Pistas do nome: iniciais C. A. no balanço e o verso \"Dorme, Cew\". Subida para o nível 8."
         },
         {
           "codigo": "6",
           "nome": "Salão dos Espelhos",
-          "texto": "Pessoal. Cada personagem enfrenta o próprio Reflexo, feito das Âncoras que já perdeu. Chave: cada um aceita ou rejeita a versão que a torre quer criar. Opcional: o espelho mostra a próxima evolução do artefato do personagem."
+          "texto": "Pessoal. Cada personagem enfrenta o próprio Reflexo, feito das Âncoras que já perdeu. Chave: cada um aceita ou rejeita a versão que a torre quer criar. Opcional: o espelho mostra a próxima evolução do artefato do personagem. Perder para o Reflexo impõe a oferta: benefício e 1 Âncora permanente escolhida pelo Mestre."
         },
         {
           "codigo": "7",
           "nome": "O Ossuário de Robin",
-          "texto": "Chefe. O covil que npc:robin montou dentro da torre. Luta em duas fases (a pé; depois montada). Chance de tomar a itens:carta-tarokka."
+          "texto": "Chefe. O covil que npc:robin montou dentro da torre; o único andar que existe nas duas versões. Chave: eliminar Robin como dona do andar (derrotá-la, ou ela foge ou faz acordo). Se o relógio de Robin estiver em 4 ou mais, o andar está vazio e guardado pelo Guardião do Ossuário: destruí-lo é a chave. Chance de tomar a itens:carta-tarokka."
         },
         {
           "codigo": "8",
           "nome": "Quarto de Alicent",
-          "texto": "Clímax emocional. A memória mais forte de npc:alicent [preencher]. Ela está esvaziada; o combate termina quando o grupo devolve lembranças suficientes a ela. Subida para o nível 9."
+          "texto": "Clímax emocional. A memória mais forte de npc:alicent, de antes do grupo: o dia em que a família humilde foi expulsa por causa dela (detalhes [preencher]). A menina da carroça pede que digam a Alicent que ela voltou para procurá-los. Ela está esvaziada; o combate termina quando o grupo devolve lembranças suficientes a ela. Subida para o nível 9."
         },
         {
           "codigo": "9",
