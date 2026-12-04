@@ -36,3 +36,4 @@ assets/img/**/*.png
 
 # Versões finais com transparência (as que o livro usa)
 !assets/img/torre-nas-brumas/*-t.png
+!assets/img/torre-nas-brumas-v2/*-t.png
