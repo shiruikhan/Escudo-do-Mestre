@@ -8,7 +8,7 @@ Este guia existe para duas audiências ao mesmo tempo: uma pessoa preenchendo o 
 ## Passo a passo
 
 1. Copie `templates/aventura.exemplo.json` para `data/aventuras/<id-da-aventura>.json` e vá substituindo o conteúdo.
-2. Adicione a entrada correspondente em `data/aventuras.json` (mesmo `id`, `titulo`, `nivel_recomendado`, `num_jogadores`, `descricao`, e `arquivo` apontando para o novo JSON).
+2. Adicione a entrada correspondente em `data/aventuras.json` (mesmo `id`, `titulo`, `nivel_recomendado`, `num_jogadores`, `descricao`, e `arquivo` apontando para o novo JSON). Opcional: `capa`, caminho relativo de uma imagem 16:9 (ex.: um local da aventura) mostrada no topo do cartão na tela inicial.
 3. Rode `npm run validar-dados` — o script confere sintaxe JSON, se o manifesto aponta para arquivos existentes, se todo marcador de drill-down resolve para uma chave real, e se `sw.js` está listando os arquivos necessários para uso offline.
 4. Abra `index.html` localmente (ou via GitHub Pages) e confira a aventura na lista.
 

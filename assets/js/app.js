@@ -94,6 +94,7 @@
   }
 
   function aplicarHash() {
+    fecharMesa();
     const h = hashAtual();
     const alvo = parseHash(h);
 
@@ -242,6 +243,59 @@
   function fecharMais() {
     const f = document.getElementById('folha-mais');
     if (f) f.remove();
+  }
+
+  // ---------- Mostrar à mesa ----------
+  // A ilustração em tela cheia, sobre preto, para virar o celular para os
+  // jogadores. O nome começa oculto (muitos nomes carregam segredos); o
+  // Mestre revela com um toque. Tocar na imagem esconde/mostra os controles.
+  let mesaOrigem = null;
+  function abrirMesa(btn) {
+    fecharMesa();
+    mesaOrigem = btn;
+    const esc = window.escHtml;
+    const nome = btn.dataset.nome || '';
+    const mesa = document.createElement('div');
+    mesa.id = 'mesa';
+    mesa.className = 'mesa';
+    mesa.setAttribute('role', 'dialog');
+    mesa.setAttribute('aria-modal', 'true');
+    mesa.setAttribute('aria-label', 'Ilustração para os jogadores');
+    mesa.innerHTML = `
+      <img class="mesa-img" src="${esc(btn.dataset.mostrar)}" alt="${esc(nome)}">
+      <p class="mesa-nome" hidden>${esc(nome)}</p>
+      <div class="mesa-controles">
+        ${nome ? `<button type="button" class="btn btn-secundario mesa-revelar" aria-pressed="false">Mostrar nome</button>` : ''}
+        <button type="button" class="icone-btn mesa-fechar" aria-label="Fechar">${window.icone('fechar')}</button>
+      </div>`;
+    mesa.addEventListener('click', e => {
+      if (e.target.closest('.mesa-fechar')) { fecharMesa(); return; }
+      const revelar = e.target.closest('.mesa-revelar');
+      if (revelar) {
+        const legenda = mesa.querySelector('.mesa-nome');
+        legenda.hidden = !legenda.hidden;
+        revelar.setAttribute('aria-pressed', String(!legenda.hidden));
+        revelar.textContent = legenda.hidden ? 'Mostrar nome' : 'Ocultar nome';
+        return;
+      }
+      if (!e.target.closest('.mesa-controles')) mesa.classList.toggle('mesa-limpa');
+    });
+    document.body.appendChild(mesa);
+    document.body.classList.add('com-mesa');
+    mesa.querySelector('.mesa-fechar').focus();
+    // Tela cheia de verdade onde o navegador deixa (Android, desktop);
+    // no iPhone fica o overlay fixo, que já cobre a tela.
+    if (mesa.requestFullscreen) mesa.requestFullscreen().catch(() => {});
+  }
+
+  function fecharMesa() {
+    const mesa = document.getElementById('mesa');
+    if (!mesa) return;
+    if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+    mesa.remove();
+    document.body.classList.remove('com-mesa');
+    if (mesaOrigem && mesaOrigem.isConnected) mesaOrigem.focus();
+    mesaOrigem = null;
   }
 
   // Folha com as seções da página aberta (títulos .secao-ancora lidos do
@@ -594,7 +648,10 @@
     });
 
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') fecharMais();
+      if (e.key === 'Escape') {
+        if (document.getElementById('mesa')) { fecharMesa(); return; }
+        fecharMais();
+      }
     });
 
     el.voltar.addEventListener('click', voltar);
@@ -626,6 +683,9 @@
 
       const badge = e.target.closest('.badge-toggle');
       if (badge) { ciclarStatus(badge); return; }
+
+      const prancha = e.target.closest('[data-mostrar]');
+      if (prancha) { abrirMesa(prancha); return; }
 
       // Barra fixa da página (Livro, fichas, locais) abre a folha de seções.
       if (e.target.closest('[data-secoes]')) { abrirSecoes(); return; }

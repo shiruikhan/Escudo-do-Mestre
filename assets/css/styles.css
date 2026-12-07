@@ -882,6 +882,12 @@ body.com-nav.com-trilha .toast { bottom: calc(var(--barra-nav) + 4.5rem + env(sa
 .marca p { margin: 0; font-size: 15px; color: var(--tinta-apagada); }
 .aventura-card { display: block; width: 100%; background: var(--painel); border: 1px solid var(--borda); border-radius: var(--raio-md); padding: var(--space-4); color: var(--tinta); text-decoration: none; transition: border-color .15s; }
 .aventura-card:active { border-color: var(--ouro); }
+/* Capa opcional ("capa" em data/aventuras.json): faixa de borda a borda no
+   topo do cartão; o título sobe sobre a base esmaecida, como na prancha. */
+.aventura-card.com-capa { position: relative; overflow: hidden; }
+.aventura-capa { display: block; width: calc(100% + 2 * var(--space-4)); max-width: none; height: auto; aspect-ratio: 16 / 7; object-fit: cover; object-position: 50% 35%; margin: calc(-1 * var(--space-4)) calc(-1 * var(--space-4)) 0;
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent); mask-image: linear-gradient(to bottom, #000 55%, transparent); }
+.aventura-card.com-capa .aventura-capa + h2, .aventura-card.com-capa .aventura-capa + .rotulo-secao { position: relative; margin-top: -40px; text-shadow: 0 2px 12px rgba(0, 0, 0, .7); }
 .aventura-card h2 { font-family: var(--font-livro); font-weight: 800; font-size: 26px; line-height: 30px; letter-spacing: -.01em; margin: var(--space-1) 0 var(--space-2); }
 .aventura-card .aventura-desc { font-family: var(--font-livro); font-size: 16px; line-height: 23px; color: var(--tinta-suave); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .aventura-dados { display: flex; gap: var(--space-5); margin-top: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--borda); }
@@ -896,14 +902,57 @@ body.com-nav.com-trilha .toast { bottom: calc(var(--barra-nav) + 4.5rem + env(sa
 .pagina { max-width: 40rem; margin: 0 auto; }
 .abertura { padding: var(--space-2) 0 var(--space-5); }
 .abertura .subtitulo-entidade { margin-top: var(--space-1); }
-/* Ilustrações (aventuras com "ilustracoes": true). Tamanho reservado por
-   aspect-ratio para a página não pular quando a imagem (lazy) chega. */
-.ilustra { margin: 0 auto var(--space-5); border-radius: var(--raio-md); overflow: hidden; background: var(--painel); border: 1px solid var(--borda); }
-.ilustra img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.ilustra-npcs, .ilustra-bestiario { width: min(100%, 300px); aspect-ratio: 3 / 4; }
-.ilustra-itens { width: min(100%, 260px); aspect-ratio: 1; }
-.ilustra-locais { width: 100%; aspect-ratio: 16 / 9; }
-.verbete-mini { flex: 0 0 auto; width: 48px; height: 48px; border-radius: var(--raio-md); object-fit: cover; background: var(--painel); border: 1px solid var(--borda); }
+/* ---------- Prancha (aventuras com "ilustracoes": true) ----------
+   A ilustração abre a página de borda a borda (cancela o px-4 do <main>) e a
+   abertura sobe sobre a base esmaecida. Altura fixa por tipo: a página não
+   pula quando a imagem chega e o texto não some abaixo da dobra — a imagem
+   inteira fica para o modo "Mostrar à mesa". */
+.abertura-ilustrada { position: relative; }
+.prancha { position: relative; margin: calc(-1 * var(--space-4)) calc(-1 * var(--space-4)) 0; overflow: hidden; background: var(--painel); }
+.prancha::after { content: ""; position: absolute; inset: auto 0 0; height: 60%; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(17, 18, 20, 0) 0%, rgba(17, 18, 20, .62) 50%, var(--fundo) 100%); }
+.prancha-btn { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.prancha-btn:focus-visible { outline: 2px solid var(--ouro); outline-offset: -4px; }
+.prancha-img { position: relative; display: block; width: 100%; height: 100%; object-fit: cover; }
+/* Retratos (3:4): recorte alto, ancorado no rosto. */
+.prancha-npcs, .prancha-bestiario { height: clamp(260px, 46svh, 440px); }
+.prancha-npcs .prancha-img, .prancha-bestiario .prancha-img { object-position: 50% 20%; }
+/* Locais (16:9): paisagem larga; no celular ganha altura mínima para a
+   abertura não cobrir metade da cena (corta as laterais). */
+.prancha-locais { height: clamp(260px, 56.25vw, 46svh); }
+/* Itens (1:1): o objeto inteiro, acima da abertura, sobre o próprio veludo. */
+.prancha-itens { height: clamp(240px, 42svh, 340px); }
+.prancha-itens .prancha-img { object-fit: contain; height: calc(100% - 72px); margin-top: var(--space-4); filter: drop-shadow(0 12px 24px rgba(0, 0, 0, .6)); }
+.prancha-veludo { position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); object-fit: cover; filter: blur(28px) brightness(.5) saturate(1.3); }
+.prancha-dica { position: absolute; z-index: 1; top: var(--space-3); right: var(--space-3); width: 36px; height: 36px; display: grid; place-items: center; border-radius: var(--raio-pilula); background: var(--veu); color: var(--tinta); }
+.prancha-dica .icone { width: 18px; height: 18px; }
+.abertura-ilustrada .abertura { position: relative; z-index: 1; margin-top: -84px; padding-top: 0; pointer-events: none; }
+.abertura-ilustrada .titulo-entidade { font-size: 34px; line-height: 38px; text-shadow: 0 2px 16px rgba(0, 0, 0, .7); }
+.abertura-ilustrada .rotulo-secao, .abertura-ilustrada .subtitulo-entidade { text-shadow: 0 1px 8px rgba(0, 0, 0, .8); }
+.abertura-ilustrada .subtitulo-entidade { color: var(--tinta); }
+@media (min-width: 42rem) {
+  .prancha { margin: 0; border-radius: var(--raio-md); }
+}
+
+/* Miniatura no verbete: o rosto/objeto reconhecível de relance. */
+.verbete-mini { flex: 0 0 auto; width: 56px; height: 56px; margin: -4px 0; border-radius: var(--raio-sm); object-fit: cover; background: var(--painel-alto); }
+.verbete:has(.verbete-mini) { padding-left: var(--space-3); }
+
+/* ---------- Mostrar à mesa ----------
+   Tela cheia sobre preto puro (não o grafite do tema): a imagem é o que os
+   jogadores veem. Controles somem com um toque na imagem. */
+.mesa { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; background: #000; animation: fadeIn .18s ease; }
+.mesa-img { max-width: 100%; max-height: 100%; width: 100%; height: 100%; object-fit: contain; }
+.mesa-controles { position: absolute; top: calc(var(--space-3) + env(safe-area-inset-top)); right: var(--space-3); left: var(--space-3); display: flex; justify-content: flex-end; gap: var(--space-2); transition: opacity .15s; }
+.mesa-controles .btn { background: var(--veu); }
+.mesa-controles .icone-btn { background: var(--veu); color: var(--tinta); }
+.mesa-limpa .mesa-controles { opacity: 0; pointer-events: none; }
+.mesa-nome { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: var(--space-6) var(--space-4) calc(var(--space-5) + env(safe-area-inset-bottom));
+  font-family: var(--font-rubrica); font-weight: 700; font-size: clamp(26px, 6vw, 44px); line-height: 1.15; text-align: center; text-wrap: balance; color: var(--voz);
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, .85) 45%); }
+.mesa-nome[hidden] { display: none; }
+body.com-mesa { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .mesa { animation: none; } }
 .titulo-icone { margin-right: .3em; font-weight: 400; }
 .pagina > .chip-link { margin-top: var(--space-1); }
 

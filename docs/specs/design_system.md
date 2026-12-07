@@ -165,7 +165,7 @@ Caixa alta não é usada; o efeito de versalete vem das famílias SC.
 
 - **Raio:** `--raio-md` em painéis, listas, campos e botões; `--raio-sm` em chips, badges, dados e etiquetas; `--raio-lg` só no topo das folhas inferiores; `--raio-pilula` no realce da aba ativa e no puxador da folha.
 - **Margem lateral da tela:** 16px (`px-4`) no conteúdo.
-- **Camadas (z-index):** cabeçalho 20 · trilha 45 · navegação 46 · toast 50 · anotações 55 · folhas/diálogos 60.
+- **Camadas (z-index):** cabeçalho 20 · trilha 45 · navegação 46 · toast 50 · anotações 55 · folhas/diálogos 60 · mostrar à mesa 70.
 
 ### 4.4 Movimento
 
@@ -191,7 +191,8 @@ Campo de 44px com ícone de lupa, borda `--borda-forte`, foco em ouro. Busca glo
 O átomo de navegação. Um painel único com linhas separadas por filete; cada linha é um `<button class="open-detail verbete">` de no mínimo 60px com:
 - `.verbete-nome` (rubrica) e `.verbete-sub` (uma por sublinha, truncadas);
 - `.verbete-dados` opcional à direita: pares número/rótulo (`[{ v: '1/4', r: 'ND' }]`);
-- `.verbete-seta` (chevron desenhado em CSS).
+- `.verbete-seta` (chevron desenhado em CSS);
+- `.verbete-mini` opcional à esquerda (56px, `--raio-sm`) quando a aventura tem ilustrações (`itemListaCard(..., aventura)`).
 
 Variantes: `.verbete-bloco` (texto em várias linhas, `.verbete-trecho`), `.verbete-ocupantes` (quem está na sala, em ouro).
 
@@ -199,6 +200,8 @@ Variantes: `.verbete-bloco` (texto em várias linhas, `.verbete-trecho`), `.verb
 Toda tela de detalhe (criatura, NPC, item, local, sala, missão, gancho, guia, condição, evento e capítulo do Livro) é lida **direto na página**, sem painel, numa coluna de até 40rem. Ordem fixa: abertura (`cabecalhoDetalhe`) → barra de seções → corpo. Opções: `extra` (classe da página, ex.: `ficha`, que pinta rótulos e réguas em `--sangue`), `rotuloBarra` (nome curto na barra) e `barra` (força ou suprime; por padrão aparece com **três ou mais** seções).
 - **Barra de seções** (`barraSecoes` → `.barra-secoes`): fixa logo abaixo do cabeçalho (`--cabecalho-alt`, medido pelo `app.js`), de borda a borda, 48px. Mostra o rótulo da página e a seção em leitura (atualizada ao rolar); antes da primeira seção, "Seções desta página". O toque abre a folha "Nesta página" (no Livro, "Neste capítulo" + "Ir para o sumário") com as seções, a atual em ouro.
 - **Títulos de seção** (`tituloSecao(nomeHtml, id, preHtml?)` → `h4.titulo-secao.secao-ancora`): filete acima, nome em livro; `.secao-pre` é o rótulo opcional acima do nome. Só títulos com `.secao-ancora` entram na barra. Régua da ficha (`.stat-divider`) e a barra suprimem o filete seguinte para não dobrar linhas.
+- **Prancha** (`ilustracao(aventura, tipo, id, nome)` → `opcoes.ilustra`; `.abertura-ilustrada`, `.prancha`, `.prancha-<tipo>`): em aventuras com `"ilustracoes": true`, a ilustração abre a página de borda a borda e a abertura sobe sobre a base esmaecida (título 34/38). Altura fixa por tipo para o texto começar acima da dobra: retratos (NPCs, bestiário) `clamp(260px, 46svh, 440px)` ancorados no rosto; locais `clamp(260px, 56.25vw, 46svh)`; itens inteiros (`contain`) sobre `.prancha-veludo` (a própria imagem desfocada). A partir de 42rem a prancha volta à coluna com `--raio-md`. Imagem ausente → a prancha some e a abertura volta ao normal.
+- **Mostrar à mesa** (`app.js`, `[data-mostrar]` → `#mesa.mesa`): o toque na prancha abre a ilustração inteira sobre preto puro, em tela cheia onde o navegador permite, para virar o celular aos jogadores. O nome começa **oculto** ("Mostrar nome" / "Ocultar nome", `aria-pressed`); tocar na imagem esconde os controles; Esc, o botão Fechar ou mudar de tela fecham e o foco volta à prancha. Camada 70.
 - **Texto de mesa** (`.voz`): ver §5.17. Hoje: citações do Livro e narrativa dos eventos de estrada.
 
 `painelCard` (`.painel`) fica para blocos contidos dentro de outras telas; não use para telas de detalhe.
@@ -241,7 +244,7 @@ Formulário de iniciativa, controle de rodada e linhas de combatente; o turno at
 `.vazio` (mensagem central apagada), `.spinner` (anel com topo em ouro), `.toast` (aviso flutuante acima das barras fixas; `.toast-acao` em ouro), `.ajuda` (texto de ajuda pequeno).
 
 ### 5.16 Tela inicial
-`.marca` (logo + título em livro 34px) e `.aventura-card` (título, descrição limitada a 3 linhas e números da aventura).
+`.marca` (logo + título em livro 34px) e `.aventura-card` (título, descrição limitada a 3 linhas e números da aventura). Com `capa` no `data/aventuras.json`, `.com-capa` põe a imagem (16:7, máscara esmaecendo no painel) no topo e o título sobe sobre ela.
 
 
 ### 5.17 Leitor do Livro e texto de mesa (`renderers-livro.js`, `.livro-*`, `.voz`)

@@ -91,6 +91,7 @@
     secoes: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',
     exportar: '<path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/>',
     fechar: '<path d="M6 6l12 12M18 6L6 18"/>',
+    expandir: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',
     // Trilha sonora
     tocar: '<path d="M8 5v14l11-7z"/>',
     pausar: '<rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/>',

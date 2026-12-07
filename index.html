@@ -137,7 +137,8 @@
 
       ul.innerHTML = list.map(adv => `
         <li>
-          <a href="aventura.html?id=${encodeURIComponent(adv.id)}" class="aventura-card">
+          <a href="aventura.html?id=${encodeURIComponent(adv.id)}" class="aventura-card${adv.capa ? ' com-capa' : ''}">
+            ${adv.capa ? `<img class="aventura-capa" src="${escHtml(adv.capa)}" width="880" height="498" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''}
             ${adv.cenario ? `<span class="rotulo-secao">${escHtml(adv.cenario)}</span>` : ''}
             <h2>${escHtml(adv.titulo)}</h2>
             ${adv.descricao ? `<p class="aventura-desc">${escHtml(adv.descricao)}</p>` : ''}

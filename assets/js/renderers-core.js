@@ -170,26 +170,37 @@
     if (!aventura || !aventura.ilustracoes || !TAMANHO_ILUSTRA[tipo] || !id) return '';
     return `assets/img/aventuras/${encodeURIComponent(aventura.id)}/${tipo}/${encodeURIComponent(id)}${mini ? '-mini' : ''}.webp`;
   }
+  // Prancha: a ilustração abre a página de borda a borda e a abertura
+  // (rótulo, nome, linha) sobe sobre a base esmaecida. É um botão: o toque
+  // abre o modo "Mostrar à mesa" (app.js, [data-mostrar]) para virar o
+  // celular para os jogadores. Itens ficam inteiros (contain) sobre um
+  // "veludo" — a própria imagem desfocada, mesmo arquivo, sem custo de rede.
   function ilustracao(aventura, tipo, id, nome) {
     const src = caminhoIlustra(aventura, tipo, id);
     if (!src) return '';
     const [w, h] = TAMANHO_ILUSTRA[tipo];
-    return `<figure class="ilustra ilustra-${tipo}">
-      <img src="${escHtml(src)}" width="${w}" height="${h}" alt="${escHtml(nome || '')}" loading="lazy" decoding="async" onerror="this.parentNode.remove()">
+    const s = escHtml(src);
+    const n = escHtml(nome || '');
+    return `<figure class="prancha prancha-${tipo}">
+      <button type="button" class="prancha-btn" data-mostrar="${s}" data-nome="${n}" aria-label="Mostrar ${n || 'ilustração'} em tela cheia">
+        ${tipo === 'itens' ? `<img class="prancha-veludo" src="${s}" alt="" aria-hidden="true" decoding="async">` : ''}
+        <img class="prancha-img" src="${s}" width="${w}" height="${h}" alt="${n}" decoding="async" onerror="this.closest('.prancha').remove()">
+        <span class="prancha-dica">${window.icone ? window.icone('expandir') : ''}</span>
+      </button>
     </figure>`;
   }
 
   // Tela de detalhe lida direto na página (sem painel): abertura, barra de
   // seções quando a página tem três ou mais e o corpo. `extra`: classes da
   // página (ex.: "ficha"); `barra`: força (true) ou suprime (false) a barra.
-  // `ilustra`: HTML de ilustracao(), posto logo abaixo da abertura.
+  // `ilustra`: HTML de ilustracao(); com ele a abertura vira prancha.
   function paginaDetalhe(cabeca, corpo, opcoes) {
     const o = opcoes || {};
     const secoes = (corpo.match(/secao-ancora/g) || []).length;
     const comBarra = o.barra != null ? o.barra : secoes >= 3;
+    const abertura = o.ilustra ? `<div class="abertura-ilustrada">${o.ilustra}${cabeca}</div>` : cabeca;
     return `<article class="pagina fade-in${o.extra ? ' ' + o.extra : ''}">
-      ${cabeca}
-      ${o.ilustra || ''}
+      ${abertura}
       ${comBarra ? barraSecoes(o.rotuloBarra || '', o.repouso) : ''}
       ${corpo}
     </article>`;
