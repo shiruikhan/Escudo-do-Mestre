@@ -160,15 +160,36 @@
       </button>`;
   }
 
+  // ---------- Ilustrações ----------
+  // Aventuras com "ilustracoes": true têm uma imagem por NPC, monstro, item e
+  // local em assets/img/aventuras/<aventura>/<tipo>/<id>.webp (+ -mini.webp,
+  // 112px, para as listas). Imagens leves e com loading="lazy": só baixam
+  // quando entram na tela. Se faltar alguma, o elemento some (onerror).
+  const TAMANHO_ILUSTRA = { npcs: [420, 560], bestiario: [420, 560], itens: [420, 420], locais: [880, 498] };
+  function caminhoIlustra(aventura, tipo, id, mini) {
+    if (!aventura || !aventura.ilustracoes || !TAMANHO_ILUSTRA[tipo] || !id) return '';
+    return `assets/img/aventuras/${encodeURIComponent(aventura.id)}/${tipo}/${encodeURIComponent(id)}${mini ? '-mini' : ''}.webp`;
+  }
+  function ilustracao(aventura, tipo, id, nome) {
+    const src = caminhoIlustra(aventura, tipo, id);
+    if (!src) return '';
+    const [w, h] = TAMANHO_ILUSTRA[tipo];
+    return `<figure class="ilustra ilustra-${tipo}">
+      <img src="${escHtml(src)}" width="${w}" height="${h}" alt="${escHtml(nome || '')}" loading="lazy" decoding="async" onerror="this.parentNode.remove()">
+    </figure>`;
+  }
+
   // Tela de detalhe lida direto na página (sem painel): abertura, barra de
   // seções quando a página tem três ou mais e o corpo. `extra`: classes da
   // página (ex.: "ficha"); `barra`: força (true) ou suprime (false) a barra.
+  // `ilustra`: HTML de ilustracao(), posto logo abaixo da abertura.
   function paginaDetalhe(cabeca, corpo, opcoes) {
     const o = opcoes || {};
     const secoes = (corpo.match(/secao-ancora/g) || []).length;
     const comBarra = o.barra != null ? o.barra : secoes >= 3;
     return `<article class="pagina fade-in${o.extra ? ' ' + o.extra : ''}">
       ${cabeca}
+      ${o.ilustra || ''}
       ${comBarra ? barraSecoes(o.rotuloBarra || '', o.repouso) : ''}
       ${corpo}
     </article>`;
@@ -210,7 +231,12 @@
   }
 
   // Verbete de lista. `dados` (opcional): [{ v: '1/4', r: 'ND' }, …] alinhados à direita.
-  function itemListaCard(tipo, id, nome, sublinhas, dados) {
+  // `aventura` (opcional): com ilustrações, mostra a miniatura à esquerda.
+  function itemListaCard(tipo, id, nome, sublinhas, dados, aventura) {
+    const mini = caminhoIlustra(aventura, tipo, id, true);
+    const miniHtml = mini
+      ? `<img class="verbete-mini" src="${escHtml(mini)}" width="112" height="112" alt="" loading="lazy" decoding="async" onerror="this.remove()">`
+      : '';
     const subs = (sublinhas || [])
       .filter(Boolean)
       .map(s => `<span class="verbete-sub">${escHtml(s)}</span>`)
@@ -221,6 +247,7 @@
       <li>
         <button type="button" class="open-detail verbete"
                 data-tipo="${escHtml(tipo)}" data-id="${escHtml(id)}">
+          ${miniHtml}
           <span class="verbete-corpo">
             <span class="verbete-nome">${escHtml(nome)}</span>
             ${subs}
@@ -457,6 +484,7 @@
       tituloSecao,
       barraSecoes,
       paginaDetalhe,
+      ilustracao,
       campo,
       listaVerbetes,
       linha,

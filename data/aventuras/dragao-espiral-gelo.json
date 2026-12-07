@@ -4,6 +4,7 @@
   "nivel_recomendado": "1–6",
   "num_jogadores": "1–5",
   "cenario": "Reinos Esquecidos — Costa da Espada, região de Phandalin",
+  "ilustracoes": true,
   "bestiario": {
     "cryovain": {
       "nome": "Cryovain — Dragão Branco Jovem",

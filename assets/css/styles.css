@@ -896,6 +896,14 @@ body.com-nav.com-trilha .toast { bottom: calc(var(--barra-nav) + 4.5rem + env(sa
 .pagina { max-width: 40rem; margin: 0 auto; }
 .abertura { padding: var(--space-2) 0 var(--space-5); }
 .abertura .subtitulo-entidade { margin-top: var(--space-1); }
+/* Ilustrações (aventuras com "ilustracoes": true). Tamanho reservado por
+   aspect-ratio para a página não pular quando a imagem (lazy) chega. */
+.ilustra { margin: 0 auto var(--space-5); border-radius: var(--raio-md); overflow: hidden; background: var(--painel); border: 1px solid var(--borda); }
+.ilustra img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ilustra-npcs, .ilustra-bestiario { width: min(100%, 300px); aspect-ratio: 3 / 4; }
+.ilustra-itens { width: min(100%, 260px); aspect-ratio: 1; }
+.ilustra-locais { width: 100%; aspect-ratio: 16 / 9; }
+.verbete-mini { flex: 0 0 auto; width: 48px; height: 48px; border-radius: var(--raio-md); object-fit: cover; background: var(--painel); border: 1px solid var(--borda); }
 .titulo-icone { margin-right: .3em; font-weight: 400; }
 .pagina > .chip-link { margin-top: var(--space-1); }
 

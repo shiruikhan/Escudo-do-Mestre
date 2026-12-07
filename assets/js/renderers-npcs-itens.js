@@ -4,7 +4,7 @@
 
   const escHtml = window.escHtml;
   const { parseLinks } = window.Renderers;
-  const { paginaDetalhe, cabecalhoDetalhe, campo, linha, dicParaArray, itemListaCard, listaVerbetes, vazio, campoDestaque, blocoApareceEm } = window.Renderers._;
+  const { ilustracao, paginaDetalhe, cabecalhoDetalhe, campo, linha, dicParaArray, itemListaCard, listaVerbetes, vazio, campoDestaque, blocoApareceEm } = window.Renderers._;
 
   function listaNpcs(aventura) {
     const itens = dicParaArray(aventura.npcs)
@@ -13,7 +13,7 @@
     const cards = itens.map(n => itemListaCard('npcs', n.id, n.nome, [
       n.papel,
       n.local,
-    ])).join('');
+    ], null, aventura)).join('');
     return listaVerbetes(cards);
   }
 
@@ -30,7 +30,7 @@
       ${campoDestaque('Notas do Mestre', n.notas_dm, aventura, 'mestre')}
       ${blocoApareceEm(aventura, 'npcs', id)}
     `;
-    return paginaDetalhe(cabecalhoDetalhe('NPC', n.nome, n.papel), corpo, { rotuloBarra: n.nome });
+    return paginaDetalhe(cabecalhoDetalhe('NPC', n.nome, n.papel), corpo, { rotuloBarra: n.nome, ilustra: ilustracao(aventura, 'npcs', id, n.nome) });
   }
 
   function listaItens(aventura) {
@@ -40,7 +40,7 @@
     const cards = itens.map(i => itemListaCard('itens', i.id, i.nome, [
       i.tipo,
       i.propriedades,
-    ])).join('');
+    ], null, aventura)).join('');
     return listaVerbetes(cards);
   }
 
@@ -53,7 +53,7 @@
       ${campoDestaque('Localização', i.localizacao, aventura, 'musgo')}
       ${campoDestaque('Histórico', i.historico, aventura, 'arcano')}
     `;
-    return paginaDetalhe(cabecalhoDetalhe('Item', i.nome, i.tipo), corpo, { rotuloBarra: i.nome });
+    return paginaDetalhe(cabecalhoDetalhe('Item', i.nome, i.tipo), corpo, { rotuloBarra: i.nome, ilustra: ilustracao(aventura, 'itens', id, i.nome) });
   }
 
   window.Renderers.listas.npcs = listaNpcs;

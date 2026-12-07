@@ -4,7 +4,7 @@
 
   const escHtml = window.escHtml;
   const { parseLinks } = window.Renderers;
-  const { paginaDetalhe, cabecalhoDetalhe, listaBlocos, dicParaArray, itemListaCard, listaVerbetes, vazio, marcarDados, lerSessao, blocoApareceEm, campo } = window.Renderers._;
+  const { ilustracao, paginaDetalhe, cabecalhoDetalhe, listaBlocos, dicParaArray, itemListaCard, listaVerbetes, vazio, marcarDados, lerSessao, blocoApareceEm, campo } = window.Renderers._;
 
   function listaBestiario(aventura) {
     const itens = dicParaArray(aventura.bestiario)
@@ -12,7 +12,7 @@
     if (!itens.length) return vazio('Nenhum monstro cadastrado.');
     const cards = itens.map(b => itemListaCard('bestiario', b.id, b.nome,
       [b.tipo_alinhamento],
-      [{ v: b.nd, r: 'ND' }, { v: b.ca, r: 'CA' }])).join('');
+      [{ v: b.nd, r: 'ND' }, { v: b.ca, r: 'CA' }], aventura)).join('');
     return listaVerbetes(cards);
   }
 
@@ -104,7 +104,7 @@
       ${b.localizacao ? campo('Localização', parseLinks(b.localizacao, aventura), 'musgo') : ''}
       ${b.notas_dm ? campo('Nota do Mestre', parseLinks(b.notas_dm, aventura), 'mestre') : ''}
     `;
-    return paginaDetalhe(cabecalhoDetalhe(cabecaRotulo, b.nome, b.tipo_alinhamento), corpo, { extra: 'ficha', rotuloBarra: b.nome });
+    return paginaDetalhe(cabecalhoDetalhe(cabecaRotulo, b.nome, b.tipo_alinhamento), corpo, { extra: 'ficha', rotuloBarra: b.nome, ilustra: ilustracao(aventura, 'bestiario', id, b.nome) });
   }
 
   window.Renderers.listas.bestiario = listaBestiario;

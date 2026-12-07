@@ -4,7 +4,7 @@
 
   const escHtml = window.escHtml;
   const { parseLinks } = window.Renderers;
-  const { paginaDetalhe, cabecalhoDetalhe, tituloSecao, campo, listaVerbetes, dicParaArray, itemListaCard, vazio, blocoOcupantes, textoPlano, salasDoLocal, resolverSala, ocupantesDaSala, linhaOcupante, resolverRef } = window.Renderers._;
+  const { ilustracao, paginaDetalhe, cabecalhoDetalhe, tituloSecao, campo, listaVerbetes, dicParaArray, itemListaCard, vazio, blocoOcupantes, textoPlano, salasDoLocal, resolverSala, ocupantesDaSala, linhaOcupante, resolverRef } = window.Renderers._;
 
   function listaLocais(aventura) {
     const itens = dicParaArray(aventura.locais);
@@ -12,7 +12,7 @@
     const cards = itens.map(l => itemListaCard('locais', l.id, l.nome, [
       l.tipo,
       l.nivel_sugerido && l.nivel_sugerido !== '—' ? `Nível sugerido ${l.nivel_sugerido}` : null,
-    ])).join('');
+    ], null, aventura)).join('');
     return listaVerbetes(cards);
   }
 
@@ -80,7 +80,7 @@
       ${l.tesouro ? campo('Tesouro', parseLinks(l.tesouro, aventura), 'ouro') : ''}
       ${l.conexoes ? campo('Acesso e conexões', parseLinks(l.conexoes, aventura), 'arcano') : ''}
     `;
-    return paginaDetalhe(cabeca, corpo, { rotuloBarra: l.nome });
+    return paginaDetalhe(cabeca, corpo, { rotuloBarra: l.nome, ilustra: ilustracao(aventura, 'locais', id, l.nome) });
   }
 
   // ---------- Guia: regras e referências gerais da aventura ----------
