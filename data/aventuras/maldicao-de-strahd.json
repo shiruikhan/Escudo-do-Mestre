@@ -4,6 +4,7 @@
   "nivel_recomendado": "1–10",
   "num_jogadores": "4–5",
   "cenario": "Reinos Esquecidos — o Domínio do Pavor de Baróvia, um vale isolado por névoas eternas, governado pelo vampiro Conde Strahd von Zarovich",
+  "ilustracoes": true,
   "bestiario": {
     "ressurgido-guardiao": {
       "nome": "Ressurgido (Cavaleiro da Ordem do Dragão de Prata)",

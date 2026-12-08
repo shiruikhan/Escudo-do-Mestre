@@ -4,6 +4,7 @@
   "nivel_recomendado": "1–5",
   "num_jogadores": "4–5",
   "cenario": "Reinos Esquecidos — Costa da Espada, região de Phandalin, a sudeste de Neverwinter",
+  "ilustracoes": true,
   "bestiario": {
     "goblin": {
       "nome": "Goblin",

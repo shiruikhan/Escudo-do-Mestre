@@ -1,0 +1,32 @@
+{
+ "npcs": {
+  "vessaly": "Waist-up portrait of a tall, gaunt elderly human archmage woman alone, rounded human ears, long silver hair dissolving into mist at the tips, pale shifting face, medieval dark robes embroidered with fraying threads of names, holding a gnarled staff, sorrowful haunted gaze, drifting fog behind her.",
+  "robin": "Chest-up portrait of a young human woman necromancer alone, rounded human ears, slim build, sharp pale face with dark-ringed eyes, short black hair, medieval black hooded mage robes with bone clasps, holding a glowing pale-teal tarot card between two fingers, cold knowing smile, faint grave mist behind.",
+  "alicent": "Chest-up portrait of a human paladin woman alone, rounded human ears, early thirties, tall and strong build, noble tired face, long auburn hair, medieval dented plate armor with a faded tabard, hand resting on sword hilt, hollow distant expression, colors washed out and edges dissolving into pale mist.",
+  "porteiro-sem-rosto": "Waist-up portrait of a tall thin figure alone in antique medieval servant livery of dark velvet with tarnished gold buttons and white gloves, head smooth blank like pale wax with no eyes, nose or mouth, standing rigidly, one hand held out palm up, dim stone hall behind.",
+  "bibliotecario": "Waist-up portrait of a hunched humanoid creature alone, one huge pale eye in the middle of its wrinkled grey face, no other eyes, thin long fingers, draped in layered medieval mantles made of stitched parchment scrolls, ink-stained, peering intently, dim shelves of ancient books behind."
+ },
+ "bestiario": {
+  "esquecido": "Three hollow undead villagers in tattered medieval peasant clothes standing in a dim stone corridor, pale grey sunken faces with empty eyes, one holding a broom, one with hands clasped in prayer, shuffling slowly, wisps of mist at their feet.",
+  "eco": "A single translucent ghostly specter of a long-robed figure floating above a misty spiral stone staircase, formless wispy lower body trailing into smoke, blank pale face with hollow dark eyes, outstretched fading hands, cold blue glow, no other people.",
+  "enxame-de-tracas": "A swirling swarm of thousands of small pale silvery moths and bookworms rising from an old open book on a dark wooden library shelf, wings printed with faint ink marks, swarm forming a cloud, dusty candlelit atmosphere, no people.",
+  "convidado-de-cera": "Two life-size dancing figures made of pale yellowish wax in frozen waltz pose in an empty candlelit medieval ballroom, ornate centuries-old gowns and coats, fixed smiling smooth faces, glossy melting surface, no people.",
+  "cao-da-bruma": "A single large gaunt hound-like beast alone, two heads on one muscular body with four legs, short dark grey fur, glowing pale eyes, bared fangs, its lower body dissolving into thick fog on a stone staircase, no people.",
+  "reflexo": "A single pale humanoid shapeshifter alone, tall slim, smooth grey skin, blurred half-formed face like a distorted mirror image, wearing a plain medieval adventurer's cloak, standing before a tall cracked ornate mirror in a dark hall, no other people.",
+  "morto-de-robin": "Three skeletal undead medieval peasants, one carrying a rusty pickaxe, one an axe on the shoulder, clothed in rotting rags, exposed bones and torn grey flesh, shuffling in dusk fog on a dirt road, no other people.",
+  "cavalo-esqueleto-de-robin": "A single full-body skeletal warhorse alone, bare yellowed bones, empty eye sockets with a faint cold blue glow, tattered leather barding, one foreleg raised, standing on a misty hilltop at dusk, no rider, no people.",
+  "robin-necromante": "Full-body young human woman necromancer alone, rounded human ears, slim, short black hair, medieval black hooded robes with bone clasps, raising one hand as a green-white necrotic glow swirls around it, pale tarot card in the other hand, grave mist at her feet, no other people.",
+  "alicent-esvaziada": "Full-body hollow undead paladin woman alone, translucent washed-out human form with rounded human ears, long loose hair drifting upward, faded dented medieval plate armor fraying into mist, empty white eyes, mouth open in a silent wail, rain falling, no other people.",
+  "vessaly-arquimaga": "Full-body tall gaunt human archmage woman alone, rounded human ears, long silver hair dissolving into mist, embroidered medieval dark robes with unraveling threads, arms raised casting swirling arcane violet energy, standing in a round stone observatory under a starry open sky, no other people.",
+  "bibliotecario": "Full-body hunched humanoid creature alone, one huge pale eye in the middle of its wrinkled grey face and no other eyes, long thin limbs, draped in medieval mantles of stitched parchment, crouching between towering bookshelves in a dim library, no other people."
+ },
+ "itens": {
+  "carta-tarokka": "A single ornate tarot card standing upright, centered, still-life on a dark plain backdrop, rectangular with rounded corners, worn gilded border, the face showing swirling solid pale-green mist condensed into the card, faint glow and wisps rising from it, no text.",
+  "tratado-das-brumas": "A single old thick leather-bound book lying open and centered, still-life on a dark plain backdrop, rectangular silhouette, yellowed handwritten pages with blank squiggled lines, cracked dark green cover with brass corners, thin wisps of mist rising from the pages, no readable text.",
+  "carta-de-alicent": "A single folded sheet of aged parchment letter lying centered, still-life on a dark plain backdrop, rectangular, creased and slightly torn edges, a broken red wax seal, a few faint ink lines of illegible handwriting, soft pale mist curling around it, no readable text."
+ },
+ "locais": {
+  "phandalin-sitiada": "Wide establishing shot of a small medieval frontier town of timber houses at dawn, surrounded on every road by long still lines of grey undead figures in the distance, cold fog, overcast sky, quiet and ominous, the streets and square empty of people.",
+  "torre-nas-brumas": "Wide establishing shot of a tall ancient stone tower rising from a dense swirling pale mist on a barren hilltop at night, a single dim window glowing, a new moon sky, an endless spiral staircase silhouette, eerie and lonely atmosphere, empty of people."
+ }
+}
