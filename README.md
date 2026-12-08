@@ -24,6 +24,8 @@ O **Escudo do Mestre** substitui o escudo físico e os PDFs pesados durante a me
 - Busca global na página inicial (monstros, NPCs, itens e locais de todas as aventuras)
 - Trilha sonora (🎵): barra fixa que troca o clima da mesa — Ambiente, Combate, Tensa, Chefe e Taberna — controlando o Spotify no dispositivo que você já usa (Alexa, celular, PC)
 - Backup/restauração do estado de sessão (exporta/importa um JSON na página inicial)
+- Sincronização na nuvem (Mais → Sincronização): o estado da sessão abre igual no celular e no PC, protegido pela senha do Mestre
+- Locais exploráveis: cada local tem a marca *Explorado*; ao marcar um local ou concluir uma missão, as criaturas do campo `libera_forja` são liberadas para os jogadores na [Forja dos Sonhos](https://github.com/shiruikhan/forja-dos-sonhos)
 
 A navegação é reativa: nomes de NPCs, monstros e itens aparecem como links clicáveis dentro dos textos de missões e ganchos (drill-down), com botão de retorno ao contexto anterior (drill-up).
 
@@ -125,6 +127,21 @@ O script (`scripts/validar-dados.js`, sem dependências externas) verifica se to
 ## Estado de sessão
 
 Status de missões, PV de monstros, combate e anotações ficam em `localStorage` — por aparelho. Para trocar de celular sem perder a sessão, use **Exportar sessão / Importar sessão** no rodapé da página inicial.
+
+## Sincronização e Forja dos Sonhos
+
+Com a sincronização ligada, missões, locais explorados, PV, combate e anotações sobem para o Worker da
+Forja dos Sonhos (`forja-dos-sonhos/worker`), que grava `escudo/<aventura>.json` num repositório privado.
+O `localStorage` continua sendo a cópia de trabalho: sem rede, o app funciona e sobe tudo quando a conexão volta.
+Se o mesmo estado mudou em dois aparelhos, o app pergunta qual versão manter.
+
+**Ligar:** configure `SENHA_MESTRE` no Worker (veja o README do worker) e, numa aventura, toque em
+**Mais → Sincronização → Conectar à nuvem**. A senha fica só no aparelho e não entra no backup de sessão.
+
+**O que vai para a Forja:** os campos opcionais `libera_forja` (locais e missões, só `bestiario:`) dizem quais
+criaturas os jogadores passam a coletar quando o local é marcado como explorado ou a missão fica *Concluída*.
+Deixe de fora quem ainda é segredo: no Dragão da Espiral de Gelo, Cryovain só é liberado na Fortaleza.
+As telas de local e missão mostram a lista em **Libera na Forja**.
 
 ## Trilha sonora (Spotify)
 

@@ -28,7 +28,7 @@ const sandbox = {
 sandbox.window = sandbox; // window === globalThis do sandbox
 vm.createContext(sandbox);
 
-for (const f of ['utils.js', 'marcadores.js', 'renderers-core.js', 'renderers-livro.js', 'renderers-materiais.js', 'renderers-busca.js', 'renderers-combate.js']) {
+for (const f of ['utils.js', 'marcadores.js', 'renderers-core.js', 'renderers-livro.js', 'renderers-materiais.js', 'renderers-busca.js', 'renderers-combate.js', 'sync.js']) {
   vm.runInContext(fs.readFileSync(JS(f), 'utf-8'), sandbox, { filename: f });
 }
 
@@ -265,6 +265,57 @@ teste('lista de combate renderiza combatentes ordenados por iniciativa',
   const mdExp = R.exportarMarkdown(matAv);
   teste('Materiais: exportação Markdown inclui biomas e regras',
     mdExp.includes('## Materiais de Região') && mdExp.includes('### Floresta') && mdExp.includes('1. **Ervas medicinais**'));
+}
+
+// ---------- Sincronização: estado e liberações da Forja (sync.js) ----------
+{
+  const SY = sandbox.window.EscudoSync._;
+  const mem = () => {
+    const m = new Map();
+    return { getItem: k => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: k => m.delete(k), _m: m };
+  };
+  const av = {
+    id: 'av',
+    bestiario: { orc: { nome: 'Orc' }, dragao: { nome: 'Dragão' }, lobo: { nome: 'Lobo' }, rato: { nome: 'Rato' } },
+    locais: {
+      vila: { nome: 'Vila', libera_forja: ['bestiario:orc'] },
+      covil: { nome: 'Covil', libera_forja: ['bestiario:dragao', 'bestiario:orc'] },
+      bosque: { nome: 'Bosque' },
+    },
+    missoes: [
+      { titulo: 'Caçar lobos', libera_forja: ['bestiario:lobo'] },
+      { titulo: 'Ratos no porão', status: 'Concluída', libera_forja: ['bestiario:rato'] },
+    ],
+  };
+  const missoes = H.listasComId(av).missoes;
+  const vazio = { missao: {}, local: {}, pv: {}, combate: null, notas: '' };
+  teste('Forja: missão já Concluída no JSON libera sem marcar nada',
+    SY.calcularForja(av, vazio, missoes).join() === 'rato');
+  teste('Forja: local explorado libera o libera_forja dele, sem repetir',
+    SY.calcularForja(av, Object.assign({}, vazio, { local: { vila: true, covil: true } }), missoes).join() === 'dragao,orc,rato');
+  teste('Forja: missão concluída na sessão libera; override "Disponível" desfaz a do JSON',
+    SY.calcularForja(av, Object.assign({}, vazio, { missao: { 'cacar-lobos': 'Concluída', 'ratos-no-porao': 'Disponível' } }), missoes).join() === 'lobo');
+  teste('Forja: missão "Em Andamento" e local sem libera_forja não liberam nada',
+    SY.calcularForja(av, Object.assign({}, vazio, { local: { bosque: true }, missao: { 'cacar-lobos': 'Em Andamento', 'ratos-no-porao': 'Disponível' } }), missoes).length === 0);
+
+  const ls = mem();
+  ls.setItem('escudo_missao_av', JSON.stringify({ 'cacar-lobos': 'Concluída' }));
+  ls.setItem('escudo_local_av', JSON.stringify({ vila: true }));
+  ls.setItem('escudo_notas_av', 'anotação');
+  ls.setItem('escudo_combate_av', JSON.stringify({ combatentes: [], turno: 0, rodada: 1 }));
+  ls.setItem('escudo_missao_outra', JSON.stringify({ x: 'Concluída' }));
+  const est = SY.coletarEstado(ls, 'av');
+  teste('Sync: coletarEstado lê só a aventura pedida e ignora combate vazio',
+    est.missao['cacar-lobos'] === 'Concluída' && est.local.vila === true && est.notas === 'anotação' && est.combate === null && !est.missao.x);
+  SY.aplicarEstado(ls, 'av', { missao: {}, local: { covil: true }, pv: { orc: 3 }, combate: null, notas: '' });
+  teste('Sync: aplicarEstado substitui o do aparelho e remove chaves vazias',
+    ls.getItem('escudo_missao_av') === null && ls.getItem('escudo_notas_av') === null && ls.getItem('escudo_combate_av') === null &&
+    JSON.parse(ls.getItem('escudo_local_av')).covil === true && JSON.parse(ls.getItem('escudo_pv_av')).orc === 3 &&
+    ls.getItem('escudo_missao_outra') !== null);
+  teste('Sync: ida e volta preserva o estado',
+    JSON.stringify(SY.coletarEstado(ls, 'av')) === JSON.stringify({ missao: {}, local: { covil: true }, pv: { orc: 3 }, combate: null, notas: '' }));
+  teste('Locais: campo "Libera na Forja" lista as criaturas com chips',
+    H.blocoLiberaForja(av.locais.covil, av, 'x').includes('data-id="dragao"') && H.blocoLiberaForja(av.locais.bosque, av, 'x') === '');
 }
 
 console.log('');

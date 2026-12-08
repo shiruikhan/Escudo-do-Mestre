@@ -4,7 +4,7 @@
 
   const escHtml = window.escHtml;
   const { parseLinks } = window.Renderers;
-  const { paginaDetalhe, cabecalhoDetalhe, campo, listaVerbetes, vazio, classeBadge, textoPlano, listasComId, resolverLista, lerSessao } = window.Renderers._;
+  const { paginaDetalhe, cabecalhoDetalhe, campo, listaVerbetes, vazio, classeBadge, textoPlano, listasComId, resolverLista, lerSessao, blocoLiberaForja } = window.Renderers._;
 
   // Status efetivo: override da sessão (localStorage) tem precedência sobre o JSON.
   function statusEfetivo(aventura, id, m) {
@@ -74,8 +74,9 @@
       <div class="flex items-center gap-2">
         <button type="button" class="badge badge-toggle ${classeBadge(status)}"
                 data-id="${escHtml(id)}" title="Tocar para mudar o status">${escHtml(status || '—')}</button>
-        <span class="ajuda">Toque para alternar o status (salvo neste aparelho).</span>
+        <span class="ajuda">Toque para alternar o status.</span>
       </div>
+      ${blocoLiberaForja(m, aventura, 'quando a missão fica Concluída')}
       ${m.objetivo ? campo('Objetivo', parseLinks(m.objetivo, aventura), 'arcano') : ''}
       ${m.recompensa ? campo('Recompensa', parseLinks(m.recompensa, aventura), 'ouro') : ''}
       ${m.notas_dm ? campo('Notas do Mestre', parseLinks(m.notas_dm, aventura), 'mestre') : ''}

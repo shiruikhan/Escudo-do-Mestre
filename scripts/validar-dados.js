@@ -121,6 +121,31 @@ function main() {
     }
   }
 
+  // 3.0 libera_forja (locais e missões): lista de "bestiario:<id>" que a Forja
+  // dos Sonhos libera quando o local é explorado / a missão é concluída.
+  // A existência das chaves já é conferida em 3; aqui só o formato.
+  if (fs.existsSync(aventurasDir)) {
+    for (const caminho of listarJsons(aventurasDir)) {
+      const aventura = dados.get(caminho);
+      if (!aventura) continue;
+      const relativo = path.relative(ROOT, caminho);
+      const alvos = [
+        ...Object.entries(aventura.locais || {}).map(([id, l]) => [`locais.${id}`, l]),
+        ...(aventura.missoes || []).map((m, i) => [`missoes[${m && m.id ? m.id : i}]`, m]),
+      ];
+      let n = 0;
+      for (const [onde, obj] of alvos) {
+        if (!obj || obj.libera_forja === undefined) continue;
+        if (!Array.isArray(obj.libera_forja)) { erro(`${relativo}: ${onde}.libera_forja deve ser array`); continue; }
+        for (const r of obj.libera_forja) {
+          if (typeof r !== 'string' || !/^bestiario:[a-z0-9]+(-[a-z0-9]+)*$/.test(r)) erro(`${relativo}: ${onde}.libera_forja: "${r}" não é "bestiario:<id>"`);
+        }
+        n++;
+      }
+      if (n) ok(`${relativo}: libera_forja em ${n} local(is)/missão(ões)`);
+    }
+  }
+
   // 3.1 Encontros por local: ref deve ser bestiario:/npc: existente, qtd número
   // inteiro >= 1 ou texto não vazio, e nenhum campo desconhecido.
   const ENC_CAMPOS = new Set(['area', 'ref', 'qtd', 'nota']);

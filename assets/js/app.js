@@ -13,9 +13,12 @@
 //
 // Estado de sessão (tudo em localStorage, por aventura):
 //   escudo_missao_{id}   → overrides de status de missão
+//   escudo_local_{id}    → locais marcados como explorados ({ local: true })
 //   escudo_pv_{id}       → PV atual de monstros
 //   escudo_combate_{id}  → rastreador de iniciativa (aba ⚔️)
 //   escudo_notas_{id}    → anotações livres do Mestre (botão 📝)
+// Com a sincronização ligada (sync.js), cada alteração também sobe para a
+// nuvem e libera criaturas na Forja dos Sonhos (campo libera_forja).
 
 (function () {
   'use strict';
@@ -52,6 +55,7 @@
   const el = {};
   let hashAnterior = '';
   let resetPilha = false;
+  let telaPronta = false;
 
   function getParam(nome) {
     return new URLSearchParams(window.location.search).get(nome);
@@ -228,14 +232,24 @@
         <button type="button" class="btn btn-secundario btn-largo mt-4" data-exportar>
           ${window.icone('exportar')} Exportar como Markdown
         </button>
+        ${window.EscudoSync ? '<div class="sync-bloco" data-sync-bloco></div>' : ''}
       </div>`;
     fundo.addEventListener('click', e => {
       if (e.target === fundo || e.target.closest('[data-fechar]')) { fecharMais(); return; }
       const ir = e.target.closest('.goto-aba');
       if (ir) { fecharMais(); irParaAba(ir.dataset.aba); return; }
-      if (e.target.closest('[data-exportar]')) { fecharMais(); exportarMarkdown(); }
+      if (e.target.closest('[data-exportar]')) { fecharMais(); exportarMarkdown(); return; }
+      const acao = e.target.closest('[data-sync-acao]');
+      if (acao) {
+        const S = window.EscudoSync;
+        if (acao.dataset.syncAcao === 'conectar') S.conectar();
+        else if (acao.dataset.syncAcao === 'agora') S.puxar();
+        else S.desconectar();
+        pintarSync();
+      }
     });
     document.body.appendChild(fundo);
+    pintarSync();
     const primeiro = fundo.querySelector('.goto-aba');
     if (primeiro) primeiro.focus();
   }
@@ -244,6 +258,29 @@
     const f = document.getElementById('folha-mais');
     if (f) f.remove();
   }
+
+  // Bloco "Sincronização" da folha Mais: estado, o que está liberado na
+  // Forja e o botão de conectar/desligar. Redesenhado a cada evento escudo:sync.
+  function pintarSync() {
+    const bloco = document.querySelector('[data-sync-bloco]');
+    const S = window.EscudoSync;
+    if (!bloco || !S) return;
+    const esc = window.escHtml;
+    const ligado = S.ligado();
+    const ids = S.forjaAtual();
+    const nomes = ids.map(id => ((state.aventura.bestiario || {})[id] || {}).nome || id);
+    bloco.innerHTML = `
+      <p class="rotulo-secao">Sincronização</p>
+      <p class="ajuda sync-desc sync-${esc(S.status())}">${esc(S.descricao())}</p>
+      <p class="ajuda"><strong>Liberado na Forja (${ids.length}):</strong> ${nomes.length ? esc(nomes.join(', ')) : 'nada ainda — marque locais explorados ou conclua missões.'}</p>
+      <div class="sync-botoes">
+        ${ligado
+          ? `<button type="button" class="btn btn-secundario" data-sync-acao="agora">Sincronizar agora</button>
+             <button type="button" class="btn btn-secundario" data-sync-acao="desligar">Desligar</button>`
+          : `<button type="button" class="btn btn-secundario btn-largo" data-sync-acao="conectar">Conectar à nuvem</button>`}
+      </div>`;
+  }
+  document.addEventListener('escudo:sync', pintarSync);
 
   // ---------- Mostrar à mesa ----------
   // A ilustração em tela cheia, sobre preto, para virar o celular para os
@@ -454,7 +491,10 @@
       if (mapa && Object.keys(mapa).length) localStorage.setItem(chave, JSON.stringify(mapa));
       else localStorage.removeItem(chave);
     } catch (_) {}
+    syncAlterou();
   }
+
+  function syncAlterou() { if (window.EscudoSync) window.EscudoSync.alterou(); }
 
   // ---------- Rolagem de dados ----------
   function rolar(n, faces, mod) {
@@ -492,6 +532,29 @@
     else mapa[idMissao] = proximo;
     gravarMapa(chave, mapa);
     render();
+    avisarForja(m, proximo === 'Concluída');
+  }
+
+  // Locais: marca/desmarca como explorado (libera criaturas na Forja).
+  function alternarLocal(btn) {
+    const idLocal = btn.dataset.id;
+    const chave = 'escudo_local_' + (state.aventura.id || '');
+    const mapa = lerMapa(chave);
+    const marcar = !mapa[idLocal];
+    if (marcar) mapa[idLocal] = true;
+    else delete mapa[idLocal];
+    gravarMapa(chave, mapa);
+    render();
+    avisarForja((state.aventura.locais || {})[idLocal], marcar);
+  }
+
+  // Toast ao liberar: lembra o Mestre do que os jogadores passam a ver.
+  function avisarForja(obj, liberou) {
+    const ids = ((obj && obj.libera_forja) || []).map(r => r.replace(/^bestiario:/, ''));
+    if (!liberou || !ids.length || !window.mostrarToast) return;
+    const nomes = ids.map(id => ((state.aventura.bestiario || {})[id] || {}).nome || id);
+    const destino = window.EscudoSync && window.EscudoSync.ligado() ? 'Forja' : 'Forja quando a sincronização estiver ligada';
+    window.mostrarToast(`⚒️ Liberado na ${destino}: ${window.escHtml(nomes.join(', '))}`, 4500);
   }
 
   function ajustarPv(btn) {
@@ -530,6 +593,7 @@
       if (c.combatentes.length) localStorage.setItem(chaveCombate(), JSON.stringify(c));
       else localStorage.removeItem(chaveCombate());
     } catch (_) {}
+    syncAlterou();
   }
 
   // Nome único: "Goblin", "Goblin 2", "Goblin 3"...
@@ -615,6 +679,7 @@
       if (texto.trim()) localStorage.setItem(chaveNotas(), texto);
       else localStorage.removeItem(chaveNotas());
     } catch (_) {}
+    syncAlterou();
   }, 400);
 
   function alternarNotas() {
@@ -680,6 +745,9 @@
 
       const pvBtn = e.target.closest('.pv-btn');
       if (pvBtn) { ajustarPv(pvBtn); return; }
+
+      const localBtn = e.target.closest('.local-toggle');
+      if (localBtn) { alternarLocal(localBtn); return; }
 
       const badge = e.target.closest('.badge-toggle');
       if (badge) { ciclarStatus(badge); return; }
@@ -794,6 +862,18 @@
     montarAbas();
     ligarEventos();
 
+    // Estado da nuvem antes da primeira tela (no máximo 2,5 s; se a rede
+    // demorar, a tela sai com o estado do aparelho e é redesenhada depois).
+    if (window.EscudoSync) {
+      await window.EscudoSync.iniciar(state.aventura, () => {
+        // Antes da primeira tela não redesenha: render() gravaria a posição
+        // padrão por cima da posição salva, que ainda vai ser restaurada.
+        if (telaPronta && (!el.busca || !el.busca.value.trim())) render();
+        const notas = document.getElementById('texto-notas');
+        if (notas && document.activeElement !== notas) notas.value = lerNotas();
+      }, 2500);
+    }
+
     // Deep link tem prioridade; sem hash, restaura a última posição salva.
     const alvoInicial = parseHash(hashAtual());
     if (alvoInicial) {
@@ -809,6 +889,7 @@
     window.history.replaceState(null, '', '#' + hashDoEstado());
     hashAnterior = hashAtual();
     render();
+    telaPronta = true;
   }
 
   document.addEventListener('DOMContentLoaded', init);

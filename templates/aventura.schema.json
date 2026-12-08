@@ -254,6 +254,11 @@
           "items": { "type": "string", "pattern": "^(bestiario|itens|item|npc):[a-z0-9]+(-[a-z0-9]+)*$" },
           "description": "Marcadores EXATOS, ex.: \"bestiario:goblin\". Cada um vira um chip clicável na tela do local."
         },
+        "libera_forja": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^bestiario:[a-z0-9]+(-[a-z0-9]+)*$" },
+          "description": "Opcional. Criaturas que a Forja dos Sonhos libera para os jogadores quando o Mestre marca o local como explorado (sincronização ligada). Só bestiario:. Deixe de fora quem os jogadores ainda não devem conhecer (ex.: o chefe da aventura)."
+        },
         "perigos": { "type": "string", "description": "Suporta marcadores de drill-down." },
         "tesouro": { "type": "string", "description": "Suporta marcadores de drill-down." },
         "conexoes": { "type": "string", "description": "Suporta marcadores de drill-down." }
@@ -294,6 +299,11 @@
         "recompensa": { "type": "string", "description": "Suporta marcadores de drill-down." },
         "objetivo": { "type": "string", "description": "Suporta marcadores de drill-down." },
         "localizacao": { "type": "string", "description": "Texto simples (sem marcadores)." },
+        "libera_forja": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^bestiario:[a-z0-9]+(-[a-z0-9]+)*$" },
+          "description": "Opcional. Criaturas que a Forja dos Sonhos libera para os jogadores quando a missão fica Concluída (sincronização ligada). Só bestiario:."
+        },
         "notas_dm": { "type": "string", "description": "Suporta marcadores de drill-down. Só visível ao Mestre." }
       }
     }

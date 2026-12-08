@@ -2820,6 +2820,10 @@
       "recompensa": "50 PO (via npc:harbin-wester); os anões ainda oferecem suas itens:pedras-envio a quem livrar o templo das bestiario:gosma-ocre",
       "objetivo": "Garimpeiros anões encontraram antigas ruínas anãs nas montanhas a sudoeste. Eles precisam ser avisados de que bestiario:cryovain se mudou para a área. Leve a notícia para npc:dazlyn-caco-cinza e npc:norbus-runa-pedra e retorne ao npc:harbin-wester.",
       "localizacao": "Montanhas a sudoeste de Phandalin",
+      "libera_forja": [
+        "bestiario:gosma-ocre",
+        "bestiario:orc"
+      ],
       "notas_dm": "Quadro: missão INICIAL (disponível desde a primeira visita). Nível: balanceada para 1º; personagens de 2º acham alguns elementos desafiadores; de 3º ou mais limpam as ruínas e derrotam os orcs que chegam depois sem esforço. Como inicial, concluí-la dá +1 nível (até o 3º). O objetivo mínimo é só avisar os anões; o templo de Abbathor no desfiladeiro, com bestiario:gosma-ocre, é uma missão paralela dos próprios anões, que dão as itens:pedras-envio a quem limpar o templo. Se o grupo ficar para ajudar, orcs chegam antes de partirem (Quando os Orcs Atacam)."
     },
     {
@@ -2830,6 +2834,10 @@
       "recompensa": "itens:amuleto-mecanico, itens:estaca-retratil, itens:varinha-pirotecnia e itens:chapeu-feiticaria — npc:harbin-wester oferece 50 PO pelo chapéu",
       "objetivo": "Um clã recluso de bestiario:gnomo-rochas-recluso reside em uma pequena rede de cavernas nas montanhas a sudeste. Para completar a missão, obtenha pelo menos um item mágico deles para ajudar contra bestiario:cryovain.",
       "localizacao": "Montanhas a sudeste de Phandalin",
+      "libera_forja": [
+        "bestiario:gnomo-rochas-recluso",
+        "bestiario:mimico"
+      ],
       "notas_dm": "Quadro: missão INICIAL. Nível: balanceada para 1º; personagens de 2º acham certas armadilhas e perigos desafiadores; de 3º ou mais obtêm o que precisam sem gastar muitos recursos. Como inicial, +1 nível (até o 3º). Balanceado para personagens de 1º nível. Um bestiario:mimico invadiu a gruta e vem devorando gnomos — foi ele que enlouqueceu o rei Korboz, que mantém o rei Gnerkli refém em seus aposentos. Provar a morte do mímico restaura a sanidade de Korboz. Os gnomos não entregam nenhum item mágico antes de os personagens falarem com Fibblestib e Dabbledob (área G11); resgatar Gnerkli e curar Korboz rende os quatro itens."
     },
     {
@@ -2840,6 +2848,9 @@
       "recompensa": "25 PO (via npc:harbin-wester); npc:adabra-gwynn também dá uma itens:pocao-cura de presente por lidar com a manticora",
       "objetivo": "npc:adabra-gwynn, parteira local e acólita de Chauntea, vive sozinha num moinho de vento numa colina a alguns quilômetros ao sul de Phandalin; com as aparições do dragão, não é seguro para ela. O cartão pede que ela volte à cidade e, quando estiver segura, que se procure npc:harbin-wester. Adabra se recusa a voltar, mas basta pedir a ela uma carta para Harbin confirmando que está em segurança.",
       "localizacao": "Serra da Discórdia, ao sul de Phandalin",
+      "libera_forja": [
+        "bestiario:manticora"
+      ],
       "notas_dm": "Quadro: missão INICIAL. Nível: balanceada para 3º ou menos; personagens de nível maior quase não correm risco aqui, mas talvez precisem visitar o local para comprar poções de cura de Adabra (50 PO cada, é o único lugar: Phandalin não vende; se as cartas acabarem, ela não tem mais). Como inicial, +1 nível (até o 3º). Uma carta dela confirmando que está segura completa a missão com Harbin. A manticora que ronda o local é a que fugiu do ninho no pico por causa do dragão."
     },
     {
@@ -2850,6 +2861,11 @@
       "recompensa": "100 PO (via npc:harbin-wester, com aviso de entrega assinado por npc:tibor-wester)",
       "objetivo": "Nas entranhas da Floresta de Neverwinter há um acampamento de corte de madeira. npc:elmar-barthen preparou uma nova entrega de suprimentos. Leve-a com segurança para npc:tibor-wester e retorne com o aviso de entrega assinado.",
       "localizacao": "Floresta de Neverwinter, ~80 km ao norte de Phandalin",
+      "libera_forja": [
+        "bestiario:ankheg",
+        "bestiario:anacoreta-orc",
+        "bestiario:vaca"
+      ],
       "notas_dm": "Quadro: missão SUBSEQUENTE (1º grupo; entra após DUAS iniciais concluídas). Nível: balanceada para 3º; de 2º sobrevivem sendo cautelosos e espertos; de 4º ou mais enfrentam os perigos com facilidade. A cada DUAS subsequentes concluídas, +1 nível. bestiario:ankheg infesta o acampamento. npc:tibor-wester está trancado no escritório norte. Viagem: ~80 km ao norte (40 km/dia, 1 descanso longo no meio; teste de Sabedoria (Sobrevivência) CD 10 por hexágono na Floresta de Neverwinter). A entrega são duas caixas numa charrete puxada pelo boi Vicente (bestiario:vaca)."
     },
     {
@@ -2860,6 +2876,12 @@
       "recompensa": "itens:cota-malha-mithral de Alfonso (pelo retorno seguro da vaca Petúnia); se Alfonso estiver morto, 100 PO (via npc:harbin-wester, com a prova da morte)",
       "objetivo": "bestiario:orc atacaram o Rancho Caveira de Manteiga, 8 km a leste de Conyberry, ao longo da Trilha Triboar. Viaje para lá de imediato, avalie os danos e ajude como puder. O proprietário, Alfonso \"Fonsão\" Kalazorn, é um xerife aposentado que pode recompensar os esforços.",
       "localizacao": "8 km a leste de Conyberry, na Trilha Triboar",
+      "libera_forja": [
+        "bestiario:orc",
+        "bestiario:cavalo-montaria",
+        "bestiario:veterano",
+        "bestiario:vaca"
+      ],
       "notas_dm": "Quadro: missão SUBSEQUENTE (1º grupo; entra após DUAS iniciais concluídas). A cada DUAS subsequentes concluídas, +1 nível. Objetivo do livro: resgatar Alfonso e convencê-lo a voltar a Phandalin (CD 10 Carisma, Intimidação ou Persuasão; ele prefere ficar e pegar uma arma emprestada) ou livrar o rancho dos orcs; ele também quer a vaca premiada, bestiario:vaca (Petúnia), que é achada a cada hora de busca com um 6 no d6 (5 ou 6 se alguém procurar a cavalo). Balanceado para 3º nível; personagens de 2º nível sobrevivem se evitarem combate e focarem em resgatar Alfonso. A cota de malha de mithral está escondida na área B6. Viagem: 100 km pela Trilha Triboar (2 descansos longos)."
     },
     {
@@ -2870,6 +2892,13 @@
       "recompensa": "100 PO (via npc:harbin-wester após escolta segura)",
       "objetivo": "A Mina de Ouro no Pé da Montanha fica a 25 km a nordeste de Phandalin. O novo superintendente npc:don-jon-raskin precisa ser escoltado até a mina com segurança.",
       "localizacao": "25 km a nordeste de Phandalin",
+      "libera_forja": [
+        "bestiario:homem-rato",
+        "bestiario:rato-gigante",
+        "bestiario:verme-carnica",
+        "bestiario:plebeu",
+        "bestiario:orc"
+      ],
       "notas_dm": "Quadro: missão SUBSEQUENTE (1º grupo; entra após DUAS iniciais concluídas). A cada DUAS subsequentes concluídas, +1 nível. Nível: projetada para 4º; de 3º sobrevivem se evitarem combates desnecessários ou tiverem uma arma mágica; de 5º ou mais correm menos perigo, mas devem aproveitar as chances de interpretação. Objetivo do livro: escoltar Raskin até a mina; ao ver os bestiario:homem-rato (Gangue do Bigode) que a tomaram, ele pede que os eliminem. Se recusarem, Raskin fica para negociar uma trégua sozinho e é logo transformado em homem-rato. Também dá para negociar uma trégua entre os homens-rato e os mineiros e reabrir a mina. Os homens-rato mencionam o local:santuario-savras."
     },
     {
@@ -2880,6 +2909,11 @@
       "recompensa": "A própria itens:espada-matadora-dragoes (o livro não dá pagamento em PO por esta missão); no sepulcro também há itens:alaude-ilusoes e itens:colar-bolas-fogo",
       "objetivo": "Texto do cartão (o PDF não traz o texto do cartão, só o título: ver dúvidas): recuperar a espada longa matadora de dragões da Lady Tanamere Alagondar, enterrada com ela sob a colina onde, há mais de um século, ela e dois grupos de aventureiros mataram o dragão verde Azdraka. A colina fica a ~65 km a noroeste de Phandalin, entre a Estrada Alta e a Floresta de Neverwinter. Objetivo do livro: recuperar a espada, que está sobre o crânio de Azdraka (área D8).",
       "localizacao": "~65 km a noroeste de Phandalin, entre a Estrada Alta e a Floresta de Neverwinter",
+      "libera_forja": [
+        "bestiario:fogo-fatuo",
+        "bestiario:espreitador-invisivel",
+        "bestiario:cavalo-montaria"
+      ],
       "notas_dm": "Quadro: missão SUBSEQUENTE (2º grupo, 'final'; entra após DUAS subsequentes concluídas). A cada DUAS subsequentes concluídas, +1 nível. Nível: balanceada para 5º; de 4º sobrevivem sendo cautelosos e descansando entre os encontros; de 6º ou mais não terão problemas. Contém bestiario:fogo-fatuo (saem à noite), cavalo esquelético e armadilhas ocultas. Retirar a espada do crânio de Azdraka faz surgir um bestiario:espreitador-invisivel, que ataca quem estiver na área até a espada ser recolocada ou ele ser destruído. No caminho o centauro npc:xanth se oferece para guiar o grupo ao local:circulo-trovao, mas isso NÃO faz parte da missão."
     },
     {
@@ -2890,6 +2924,16 @@
       "recompensa": "250 PO (via npc:harbin-wester)",
       "objetivo": "Axeholm é uma antiga fortaleza anã selada dentro de uma montanha a 25 km ao sul de Phandalin, assombrada pela bestiario:banshee (Vyldara) e por bestiario:carnical. Texto do cartão: se um ataque do dragão for iminente, o povo de Phandalin pode precisar evacuar para lá, então alguém precisa abrir a fortaleza e torná-la segura para habitação; depois, voltar a npc:harbin-wester. OBJETIVO DO LIVRO: o grupo deve matar ou expulsar TODOS os monstros da fortaleza.",
       "localizacao": "25 km ao sul de Phandalin",
+      "libera_forja": [
+        "bestiario:banshee",
+        "bestiario:carnical",
+        "bestiario:stirge",
+        "bestiario:aranha-gigante",
+        "bestiario:aranha-matriarca",
+        "bestiario:enxame-de-aranhas",
+        "bestiario:vyldara",
+        "bestiario:guarda-anao-espectral"
+      ],
       "notas_dm": "Quadro: missão SUBSEQUENTE (2º grupo, 'final'; entra após DUAS subsequentes concluídas). A cada DUAS subsequentes concluídas, +1 nível. Nível: balanceada para 5º; de 3º ou 4º sobrevivem sendo cautelosos e descansando entre os encontros. A bestiario:banshee detecta a chegada dos aventureiros com Detectar Vida e os vê como invasores a destruir. Há fantasmas e outras criaturas além dos carniçais."
     },
     {
@@ -2900,6 +2944,16 @@
       "recompensa": "itens:botas-elficas (oferecidas por npc:falcon ao completar a missão)",
       "objetivo": "Os bestiario:orc foram dominados por feiticeiros malignos na Floresta de Neverwinter e são vistos em números crescentes perto da Cabana de Caça de npc:falcon. Os conjuradores habitam uma mansão em ruínas. npc:falcon precisa de alguém para um ataque preventivo: destruir o mal que se alastra pela Mansão do Bosque.",
       "localizacao": "Floresta de Neverwinter, a alguns quilômetros da Cabana de Caça de Falcon",
+      "libera_forja": [
+        "bestiario:anacoreta-orc",
+        "bestiario:javali",
+        "bestiario:ramo-espetos",
+        "bestiario:ramo-galhos",
+        "bestiario:ramo-vinhas",
+        "bestiario:stirge",
+        "bestiario:orc",
+        "bestiario:gorthok"
+      ],
       "notas_dm": "Quadro: missão SUBSEQUENTE (2º grupo, 'final'; entra após DUAS subsequentes concluídas). A cada DUAS subsequentes concluídas, +1 nível. Objetivo do livro: erradicar os moradores malignos dentro e ao redor da mansão; a recompensa (itens:botas-elficas) espera na Cabana de Falcon. Nível: balanceada para 5º ou 6º; de 3º ou 4º sobrevivem se descansarem entre os encontros. Conduza pela Cabana de Caça de Falcon antes da mansão. Grannoc (use bestiario:anacoreta-orc) comanda os ramos secos. No dia seguinte ao ataque à mansão, os anacoretas contra-atacam a cabana com bestiario:gorthok e vinte bestiario:orc. Falcon recusa educadamente acompanhar o grupo: precisa ficar na cabana por causa dos nobres hóspedes."
     },
     {
@@ -2910,6 +2964,13 @@
       "recompensa": "Sem recompensa oficial de Harbin. Tesouro escondido nas cavernas dos anacoretas: itens:pocao-invulnerabilidade (Flenz), itens:escudo-mais-1 (Narux) e itens:pocao-cura-maior (Yargath)",
       "objetivo": "ENTRADA OPCIONAL, NÃO OFICIAL: segundo o livro, NENHUMA missão leva os aventureiros a este local, e não há carta no quadro. Chega-se por outros caminhos: (1) npc:xanth, o centauro da Colina do Dragão, guia o grupo (~64 km floresta adentro) e espera enquanto exploram a colina; (2) o mapa de Grannoc, líder dos anacoretas na Mansão do Bosque (local:mansao-bosque); (3) após o contra-ataque dos anacoretas à Cabana de Falcon, seguir a trilha de bestiario:gorthok de volta ao círculo onde foi invocado. Pode-se tentar eliminar os anacoretas Flenz, Narux e Yargath e bestiario:gorthok.",
       "localizacao": "Floresta de Neverwinter, ~64 km da Colina do Dragão",
+      "libera_forja": [
+        "bestiario:anacoreta-orc",
+        "bestiario:gorthok",
+        "bestiario:ramo-galhos",
+        "bestiario:orc",
+        "bestiario:javali"
+      ],
       "notas_dm": "Sem grupo no quadro e sem nível dado por conclusão (não é missão; o livro não prevê +1 nível). Nível: balanceado para 6º; de 4º ou 5º enfrentam os desafios sendo cautelosos. Os três anacoretas patrulham a mata, caçam e se escondem em cavernas na encosta; se Gorthok ainda não foi derrotado, estão no meio da invocação, senão conjurando uma tempestade. Cada caverna tem tesouro enterrado num quadrado aleatório de 1,5 m no chão."
     },
     {
@@ -2920,6 +2981,13 @@
       "recompensa": "Tesouro de bestiario:cryovain + nível de personagem",
       "objetivo": "Adentrar a Fortaleza da Espiral de Gelo nas Montanhas da Espada e derrotar bestiario:cryovain, o jovem dragão branco que terroriza a região.",
       "localizacao": "Montanhas da Espada — Fortaleza da Espiral de Gelo",
+      "libera_forja": [
+        "bestiario:cryovain",
+        "bestiario:stirge",
+        "bestiario:cavalo-montaria",
+        "bestiario:ogro",
+        "bestiario:cryovain-senhor-do-pico"
+      ],
       "notas_dm": "Quadro: NÃO há cartão no quadro; é o confronto final, achado por Visão no local:santuario-savras, por busca no mapa (a 1 hexágono de distância) ou pelos ganchos Orc capturado (g11) e Sorte de Tymora (g10). Nível: projetada para 6º; de nível menor derrotam o dragão se forem espertos e cuidadosos. Matar bestiario:cryovain concede +1 nível. Fica a mais de 50 km de Phandalin. Quatro Sicários Frios acampam na torre de entrada; só aqui o dragão luta até a morte."
     }
   ],
@@ -3051,7 +3119,11 @@
           "texto": "Casa a leste do Salão da Prefeitura. npc:harbin-wester recusa-se a abrir a porta, não importa o que façam, e fala através dela: \"Se você é um dragão, saiba que sou magro e ossudo demais para virar uma boa refeição!\". Orienta sobre missões e paga as recompensas empurrando as moedas de ouro por baixo da porta, uma por vez. Moradores que vêm reclamar recebem o mesmo tratamento."
         }
       ],
-      "perigos": "Sem muralhas nem guarnição. Se o gancho do ataque orc (g11) for usado, 12 bestiario:orc descem das montanhas; sem os heróis presentes a cidade os repele, mas sofre perdas."
+      "perigos": "Sem muralhas nem guarnição. Se o gancho do ataque orc (g11) for usado, 12 bestiario:orc descem das montanhas; sem os heróis presentes a cidade os repele, mas sofre perdas.",
+      "libera_forja": [
+        "bestiario:cavalo-montaria",
+        "bestiario:orc"
+      ]
     },
     "serra-discordia": {
       "nome": "Serra da Discórdia",
@@ -3059,6 +3131,9 @@
       "nivel_sugerido": "1–3",
       "resumo": "Antigo moinho de pedra (100+ anos) na encosta de uma colina onde dois clãs anões rivais lutaram; só os túmulos restam. Mora ali npc:adabra-gwynn, parteira e farmacêutica de Chauntea, única fonte de poções de cura da região. Uma manticora expulsa das montanhas por Cryovain ataca a porta do moinho quando o grupo chega. Balanceado para nível 3 ou menos; níveis maiores só vêm comprar poções.",
       "criaturas": [
+        "bestiario:manticora"
+      ],
+      "libera_forja": [
         "bestiario:manticora"
       ],
       "npcs": [
@@ -3116,6 +3191,10 @@
       "nivel_sugerido": "1",
       "resumo": "Garimpeiros anões (npc:dazlyn-caco-cinza e npc:norbus-runa-pedra) limpam há meses as ruínas de um assentamento anão soterrado por avalanche, no fim de um desfiladeiro 25 km a sudoeste de Phandalin. Ao fundo, esculpido na rocha, está um antigo templo de Abbathor, deus anão da ganância: os padres que sobreviveram à fúria do deus viraram bestiario:gosma-ocre. Basta avisar os anões do dragão bestiario:cryovain para cumprir a missão; em troca eles oferecem o par de itens:pedras-envio a quem limpar o templo. Quando o grupo termina, bestiario:orc expulsos pelo dragão chegam ao desfiladeiro.",
       "criaturas": [
+        "bestiario:gosma-ocre",
+        "bestiario:orc"
+      ],
+      "libera_forja": [
         "bestiario:gosma-ocre",
         "bestiario:orc"
       ],
@@ -3235,6 +3314,10 @@
       "nivel_sugerido": "1",
       "resumo": "Cavernas esculpidas na base de uma montanha a sudeste de Phandalin, em torno de uma cachoeira, onde vive um clã de 20 bestiario:gnomo-rochas-recluso magos e inventores. Governam dois reis, npc:gnerkli e npc:korboz; Korboz enlouqueceu depois de ser atacado por um bestiario:mimico metamorfo que invadiu a gruta e já devorou os gnomos Orryn e Warryn, e mantém Gnerkli preso com ele nos aposentos (G15). Só Korboz sabe do monstro. Provar a morte do mímico restaura a sanidade do rei. Para cumprir a missão, os heróis precisam obter ao menos um item mágico dos gnomos, mas ninguém os entrega antes de falar com npc:fibblestib e npc:dabbledob em G11.",
       "criaturas": [
+        "bestiario:gnomo-rochas-recluso",
+        "bestiario:mimico"
+      ],
+      "libera_forja": [
         "bestiario:gnomo-rochas-recluso",
         "bestiario:mimico"
       ],
@@ -3416,6 +3499,11 @@
         "bestiario:anacoreta-orc",
         "bestiario:vaca"
       ],
+      "libera_forja": [
+        "bestiario:ankheg",
+        "bestiario:anacoreta-orc",
+        "bestiario:vaca"
+      ],
       "npcs": [
         "npc:tibor-wester",
         "npc:drethna"
@@ -3511,6 +3599,11 @@
       "nivel_sugerido": "—",
       "resumo": "Refúgio fortificado no coração da Floresta de Neverwinter, à margem de um rio, onde npc:falcon guia nobres de Neverwinter em caçadas, com os criados npc:corwin (cozinheiro idoso) e npc:pell (tratador mudo de 12 anos), ambos não combatentes. Não está ligado a nenhuma missão específica. Casa de hóspedes grátis (F3) e jantar com Falcon; quarto de luxo 10 PO/noite (F12). Garrafa de vinho (Barthen vende por 10 PO) garante boa recepção. Falcon recusa juntar-se ao grupo.",
       "criaturas": [
+        "bestiario:cavalo-montaria",
+        "bestiario:gorthok",
+        "bestiario:orc"
+      ],
+      "libera_forja": [
         "bestiario:cavalo-montaria",
         "bestiario:gorthok",
         "bestiario:orc"
@@ -3676,6 +3769,13 @@
         "bestiario:orc",
         "bestiario:javali"
       ],
+      "libera_forja": [
+        "bestiario:anacoreta-orc",
+        "bestiario:gorthok",
+        "bestiario:ramo-galhos",
+        "bestiario:orc",
+        "bestiario:javali"
+      ],
       "npcs": [],
       "encontros": [
         {
@@ -3788,6 +3888,11 @@
       "nivel_sugerido": "5",
       "resumo": "Túmulo da Lady Tanamere Alagondar, herdeira real de Neverwinter que, há mais de um século, com dois grupos de aventureiros matou o dragão verde Azdraka e morreu na batalha; seus companheiros e o cadáver do dragão foram selados sob a colina. A missão é recuperar a espada matadora de dragões dela. O centauro npc:xanth vaga pelas redondezas, mas nunca entra na colina. Balanceado para o 5º nível.",
       "criaturas": [
+        "bestiario:fogo-fatuo",
+        "bestiario:espreitador-invisivel",
+        "bestiario:cavalo-montaria"
+      ],
+      "libera_forja": [
         "bestiario:fogo-fatuo",
         "bestiario:espreitador-invisivel",
         "bestiario:cavalo-montaria"
@@ -3906,6 +4011,16 @@
         "bestiario:ramo-vinhas",
         "bestiario:stirge",
         "bestiario:orc"
+      ],
+      "libera_forja": [
+        "bestiario:anacoreta-orc",
+        "bestiario:javali",
+        "bestiario:ramo-espetos",
+        "bestiario:ramo-galhos",
+        "bestiario:ramo-vinhas",
+        "bestiario:stirge",
+        "bestiario:orc",
+        "bestiario:gorthok"
       ],
       "npcs": [
         "npc:grannoc"
@@ -4108,6 +4223,13 @@
         "bestiario:plebeu",
         "bestiario:orc"
       ],
+      "libera_forja": [
+        "bestiario:homem-rato",
+        "bestiario:rato-gigante",
+        "bestiario:verme-carnica",
+        "bestiario:plebeu",
+        "bestiario:orc"
+      ],
       "npcs": [
         "npc:don-jon-raskin",
         "npc:zeleen-varnaster"
@@ -4271,6 +4393,12 @@
         "bestiario:veterano",
         "bestiario:vaca"
       ],
+      "libera_forja": [
+        "bestiario:orc",
+        "bestiario:cavalo-montaria",
+        "bestiario:veterano",
+        "bestiario:vaca"
+      ],
       "npcs": [
         "npc:alfonso-kalazorn",
         "npc:petunia"
@@ -4373,6 +4501,10 @@
         "bestiario:orc",
         "bestiario:ogro"
       ],
+      "libera_forja": [
+        "bestiario:orc",
+        "bestiario:ogro"
+      ],
       "npcs": [],
       "encontros": [
         {
@@ -4468,6 +4600,16 @@
         "bestiario:carnical",
         "bestiario:stirge",
         "bestiario:aranha-gigante"
+      ],
+      "libera_forja": [
+        "bestiario:banshee",
+        "bestiario:carnical",
+        "bestiario:stirge",
+        "bestiario:aranha-gigante",
+        "bestiario:aranha-matriarca",
+        "bestiario:enxame-de-aranhas",
+        "bestiario:vyldara",
+        "bestiario:guarda-anao-espectral"
       ],
       "npcs": [],
       "encontros": [
@@ -4743,6 +4885,13 @@
         "bestiario:stirge",
         "bestiario:cavalo-montaria"
       ],
+      "libera_forja": [
+        "bestiario:cryovain",
+        "bestiario:stirge",
+        "bestiario:cavalo-montaria",
+        "bestiario:ogro",
+        "bestiario:cryovain-senhor-do-pico"
+      ],
       "npcs": [
         "npc:syleen-wintermoon",
         "npc:runa-vokdottir",
@@ -4951,6 +5100,11 @@
       "nivel_sugerido": "3",
       "resumo": "Farol numa colina rochosa de 25 m na costa, ~50 km a oeste de Phandalin; na verdade um templo a Talos. O anacoreta meio-orc npc:moesko atrai navios com a luz verde que vem do seu próprio coração arrancado, e cinco naufrágios cercam a rocha. Destruir o coração apaga a luz. Sem missão ligada (um rumor de Phandalin leva até lá). Balanceado para nível 3; níveis menores sobrevivem se forem cautelosos e descansarem.",
       "criaturas": [
+        "bestiario:harpia",
+        "bestiario:caranguejo-gigante",
+        "bestiario:tubarao-cacador"
+      ],
+      "libera_forja": [
         "bestiario:harpia",
         "bestiario:caranguejo-gigante",
         "bestiario:tubarao-cacador"

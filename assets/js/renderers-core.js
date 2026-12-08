@@ -290,6 +290,19 @@
     return `<button type="button" class="chip-link" data-tipo="${escHtml(secao)}" data-id="${escHtml(id)}">${escHtml(obj.nome)}</button>`;
   }
 
+  // Campo "Libera na Forja": criaturas (libera_forja) que os jogadores passam
+  // a ver na Forja dos Sonhos quando o local é explorado / a missão concluída.
+  function blocoLiberaForja(obj, aventura, quando) {
+    const lista = (obj && obj.libera_forja) || [];
+    const chips = lista.map(mk => chip(mk, aventura)).filter(Boolean).join(' ');
+    if (!chips) return '';
+    return `<div class="campo campo-musgo campo-forja">
+      <p class="rotulo-secao">Libera na Forja</p>
+      <p class="ajuda">${escHtml('Os jogadores passam a coletar estas criaturas ' + quando + '.')}</p>
+      <div class="flex flex-wrap gap-2 mt-2">${chips}</div>
+    </div>`;
+  }
+
   function grupoChips(titulo, markers, aventura) {
     if (!markers || !markers.length) return '';
     const chips = markers.map(mk => chip(mk, aventura)).filter(Boolean).join('');
@@ -507,6 +520,7 @@
       textoPlano,
       chip,
       grupoChips,
+      blocoLiberaForja,
       resolverRef,
       rotuloQtd,
       ocupantesDoLocal,

@@ -4,13 +4,14 @@
 
   const escHtml = window.escHtml;
   const { parseLinks } = window.Renderers;
-  const { ilustracao, paginaDetalhe, cabecalhoDetalhe, tituloSecao, campo, listaVerbetes, dicParaArray, itemListaCard, vazio, blocoOcupantes, textoPlano, salasDoLocal, resolverSala, ocupantesDaSala, linhaOcupante, resolverRef } = window.Renderers._;
+  const { ilustracao, paginaDetalhe, cabecalhoDetalhe, tituloSecao, campo, listaVerbetes, dicParaArray, itemListaCard, vazio, blocoOcupantes, textoPlano, salasDoLocal, resolverSala, ocupantesDaSala, linhaOcupante, resolverRef, lerSessao, blocoLiberaForja } = window.Renderers._;
 
   function listaLocais(aventura) {
     const itens = dicParaArray(aventura.locais);
     if (!itens.length) return vazio('Nenhuma localidade cadastrada.');
+    const explorados = lerSessao('local', aventura.id || '');
     const cards = itens.map(l => itemListaCard('locais', l.id, l.nome, [
-      l.tipo,
+      [l.tipo, explorados[l.id] ? '✓ Explorado' : null].filter(Boolean).join(' · '),
       l.nivel_sugerido && l.nivel_sugerido !== '—' ? `Nível sugerido ${l.nivel_sugerido}` : null,
     ], null, aventura)).join('');
     return listaVerbetes(cards);
@@ -72,7 +73,14 @@
     const l = aventura.locais && aventura.locais[id];
     if (!l) return vazio('Localidade não encontrada.');
     const cabeca = cabecalhoDetalhe(['Local', l.nivel_sugerido && l.nivel_sugerido !== '—' ? 'Nível ' + l.nivel_sugerido : ''].filter(Boolean).join(' · '), l.nome, l.tipo);
+    const explorado = !!lerSessao('local', aventura.id || '')[id];
     const corpo = `
+      <div class="flex items-center gap-2">
+        <button type="button" class="badge local-toggle badge-toggle-local ${explorado ? 'badge-concluida' : 'badge-disponivel'}"
+                data-id="${escHtml(id)}" aria-pressed="${explorado}" title="Tocar para marcar ou desmarcar">${explorado ? 'Explorado' : 'Não explorado'}</button>
+        <span class="ajuda">Toque para marcar quando o grupo explorar o local.</span>
+      </div>
+      ${blocoLiberaForja(l, aventura, 'quando o local é marcado como explorado')}
       ${l.resumo ? `<p class="texto-livro">${parseLinks(l.resumo, aventura)}</p>` : ''}
       ${blocoOcupantes(l, aventura, !!(l.areas && l.areas.length))}
       ${blocoSalas(l, id, aventura)}
