@@ -7,12 +7,12 @@ SRC = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 OUT = os.path.join(gen.PROJ, "torre-nas-brumas")
 FUNDO = (26, 27, 30)
 MAPA = {
-    "npcs": {"vessaly": "p-01-t.png", "robin": "p-02-t.png", "alicent": "p-03-t.png",
+    "npcs": {"vessaly": "p-01-t.png", "robin": "p-02-r.png", "alicent": "p-03-r.png",
              "porteiro-sem-rosto": "p-04-t.png", "bibliotecario": "p-05-t.png"},
     "bestiario": {"esquecido": "s-01-t.png", "eco": "s-02-t.png", "cao-da-bruma": "s-03-t.png",
                   "convidado-de-cera": "s-04-t.png", "reflexo": "s-05-t.png", "enxame-de-tracas": "s-06-t.png",
                   "morto-de-robin": "s-07-t.png", "cavalo-esqueleto-de-robin": "i-07-t.png",
-                  "bibliotecario": "p-05-t.png", "robin-necromante": "p-02-t.png",
+                  "bibliotecario": "p-05-t.png", "robin-necromante": "p-02-r.png",
                   "alicent-esvaziada": "a-08-t.png", "vessaly-arquimaga": "o-01-t.png"},
     "itens": {"carta-tarokka": "h-01.jpg"},
     "locais": {"phandalin-sitiada": "i-08-t.png", "torre-nas-brumas": "i-10-t.png"},

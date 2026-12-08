@@ -50,3 +50,28 @@ O Flux 2 Klein, neste estilo:
 - erra **centauros** (cabeça de cavalo, cavaleiro montado). Reaproveite um prompt que funcionou e gere variantes;
 - às vezes escreve **títulos falsos** no topo. Use "plain dark background, no title, no lettering";
 - tende a **roupas modernas**. Use "medieval".
+
+### Rodada de dezembro/2026 (correcoes `*-3`, `*-4`, `mina-*-2` e `*-candidatas`)
+
+- **Orelhas:** o prefixo `A HUMAN (not an elf)...` falhou em uns 12 NPCs, porque citar "ears" chama atenção
+  para elas. Funcionou melhor **esconder as orelhas** (cabelo caindo dos lados, capuz, lenço, gorro) e
+  terminar com "no elf features".
+- **Feras viram humanoides** (tigre, dragão, homem-corvo no meio do enxame): use "side view... walking on all
+  four paws like a real animal, wildlife painting" e "no humanoid figure".
+- **Espíritos invisíveis** (poltergeist) sempre ganham um corpo, mesmo com "empty room, no figure".
+  Aceite um vulto escuro sem rosto.
+- **Quantidades:** "four potions" sai com 2. Funciona "top-down view... in a 2 by 2 grid, 4 in total".
+- **Centauros: limitação do modelo.** Em 8 tentativas saiu cavaleiro montado ou cavalo com a própria cabeça.
+  `npcs/xanth` e `bestiario/centauro` ficaram com a versão antiga; precisam de arte feita fora do Flux.
+- **Candidatas:** nos casos difíceis foram geradas 4 variantes por prompt (seed `crc32("av/tipo/id/candN")`)
+  e escolhida a melhor; os prompts estão em `correcoes/*-candidatas.json`.
+
+### Torre: buracos no recorte da arte v2
+
+O recorte de fundo de `p-02-t.png` (Robin) e `p-03-t.png` (Alicent) apagou áreas claras dentro da figura,
+como metade do rosto e os brilhos da armadura, que no fundo escuro do app viravam manchas pretas.
+`reparar_torre.py` reconstrói só esses buracos internos com inpainting mascarado no ComfyUI (Flux 2 Klein +
+`ReferenceLatent` da própria imagem, para manter o traço) e grava `p-02-r.png` e `p-03-r.png`, que o
+`livro_torre.py` usa. Os vãos grandes (entre as pernas, entre o braço e a cintura) ficam transparentes.
+Seeds escolhidas: Robin 22, Alicent 11. A arte v2 é a fiel ao visual da mesa (miniatura de Robin e
+ilustração de Alicent); a v1 em `torre-nas-brumas/` não é.
