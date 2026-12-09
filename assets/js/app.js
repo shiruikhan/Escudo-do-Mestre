@@ -49,6 +49,7 @@
     indice: [],
     aba: 'bestiario',
     foco: null,
+    filtroBusca: null, // tipo escolhido nos chips da busca (null = todos)
     historico: [],   // pilha de hashes anteriores — alimenta o botão "Voltar"
   };
 
@@ -449,11 +450,18 @@
     el.conteudo.scrollTop = 0;
     window.scrollTo(0, 0);
     salvarPosicao();
+    if (state.foco && state.foco.tipo === 'sala') window.Renderers._.registrarSalaRecente(state.aventura.id || '', state.foco.id);
   }
 
   // ---------- Navegação ----------
-  function irParaAba(aba) {
+  // Esvazia o campo de busca e o filtro de tipo dos chips (o filtro não deve vazar para a próxima busca).
+  function limparBusca() {
     if (el.busca) el.busca.value = '';
+    state.filtroBusca = null;
+  }
+
+  function irParaAba(aba) {
+    limparBusca();
     resetPilha = true;
     state.aba = aba;
     navegar(aba);
@@ -471,12 +479,13 @@
   function buscar() {
     const q = el.busca.value.trim();
     if (!q) {
+      state.filtroBusca = null;
       el.conteudo.innerHTML = window.Renderers.sugestoesFoco(state.aventura);
       el.conteudo.scrollTop = 0;
       window.scrollTo(0, 0);
       return;
     }
-    el.conteudo.innerHTML = window.Renderers.resultadosBusca(state.aventura, state.indice, q);
+    el.conteudo.innerHTML = window.Renderers.resultadosBusca(state.aventura, state.indice, q, state.filtroBusca);
     el.conteudo.scrollTop = 0;
     window.scrollTo(0, 0);
   }
@@ -758,11 +767,22 @@
       // Barra fixa da página (Livro, fichas, locais) abre a folha de seções.
       if (e.target.closest('[data-secoes]')) { abrirSecoes(); return; }
 
+      const fixar = e.target.closest('.sala-fixar');
+      if (fixar) {
+        const ficou = window.Renderers._.alternarSalaFixada(state.aventura.id || '', fixar.dataset.id);
+        fixar.setAttribute('aria-pressed', String(ficou));
+        fixar.textContent = ficou ? '★ Fixada' : '☆ Fixar';
+        return;
+      }
+
+      const filtro = e.target.closest('.chip-filtro');
+      if (filtro) { state.filtroBusca = filtro.dataset.filtroTipo || null; buscar(); return; }
+
       const irAba = e.target.closest('.goto-aba');
       if (irAba) { irParaAba(irAba.dataset.aba); return; }
 
       const abrir = e.target.closest('.open-detail');
-      if (abrir) { if (el.busca) el.busca.value = ''; drillDown(abrir.dataset.tipo, abrir.dataset.id); return; }
+      if (abrir) { limparBusca(); drillDown(abrir.dataset.tipo, abrir.dataset.id); return; }
 
       const link = e.target.closest('.drill-link');
       if (link) { drillDown(link.dataset.tipo, link.dataset.id); return; }

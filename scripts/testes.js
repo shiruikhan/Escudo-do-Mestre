@@ -28,7 +28,7 @@ const sandbox = {
 sandbox.window = sandbox; // window === globalThis do sandbox
 vm.createContext(sandbox);
 
-for (const f of ['utils.js', 'marcadores.js', 'renderers-core.js', 'renderers-livro.js', 'renderers-materiais.js', 'renderers-busca.js', 'renderers-combate.js', 'sync.js']) {
+for (const f of ['utils.js', 'marcadores.js', 'renderers-core.js', 'renderers-salas-acesso.js', 'renderers-locais.js', 'renderers-livro.js', 'renderers-materiais.js', 'renderers-busca.js', 'renderers-combate.js', 'sync.js']) {
   vm.runInContext(fs.readFileSync(JS(f), 'utf-8'), sandbox, { filename: f });
 }
 
@@ -316,6 +316,125 @@ teste('lista de combate renderiza combatentes ordenados por iniciativa',
     JSON.stringify(SY.coletarEstado(ls, 'av')) === JSON.stringify({ missao: {}, local: { covil: true }, pv: { orc: 3 }, combate: null, notas: '' }));
   teste('Locais: campo "Libera na Forja" lista as criaturas com chips',
     H.blocoLiberaForja(av.locais.covil, av, 'x').includes('data-id="dragao"') && H.blocoLiberaForja(av.locais.bosque, av, 'x') === '');
+}
+
+// ---------- Ranking da busca ----------
+{
+  const av = {
+    id: 'rk', bestiario: {},
+    npcs: { goblina: { nome: 'Goblina', papel: 'Mercadora' } },
+    locais: { cripta: { nome: 'Cripta', areas: [
+      { codigo: 'K8', nome: 'Salão', texto: 'Porta para k7 e um goblin escondido.' },
+      { codigo: 'K7', nome: 'Cripta do Goblin', texto: 'Silêncio.' },
+    ] } },
+  };
+  const idx = R.construirIndice(av);
+  const k7 = idx.find(e => e.tipo === 'sala' && e.id === 'cripta:k7');
+  const k8 = idx.find(e => e.tipo === 'sala' && e.id === 'cripta:k8');
+  const pt = H.pontuarBusca;
+  teste('pontuar: código exato vale mais que menção no texto', !!pt && pt(k7, 'k7') === 4 && pt(k8, 'k7') === 1);
+  const h = R.resultadosBusca(av, idx, 'goblin');
+  teste("busca 'goblin' ordena nome antes de texto",
+    h.indexOf('data-id="cripta:k7"') > -1 && h.indexOf('data-id="cripta:k7"') < h.indexOf('data-id="cripta:k8"'));
+  teste("busca 'k7' em minúscula acha a sala pelo código", R.resultadosBusca(av, idx, 'k7').includes('data-id="cripta:k7"'));
+  teste('ranking não muda o conjunto de resultados',
+    (h.match(/<li>/g) || []).length === idx.filter(e => e.campos.some(c => c.includes('goblin'))).length);
+  teste('termo de uma letra não quebra', typeof R.resultadosBusca(av, idx, 'g') === 'string');
+
+  // Chips de filtro por tipo
+  teste('chips: aparecem com 2+ tipos e marcam "Todos" como ativo',
+    /data-filtro-tipo="sala"/.test(h) && /data-filtro-tipo=""[^>]*aria-pressed="true"/.test(h));
+  const hSala = R.resultadosBusca(av, idx, 'goblin', 'sala');
+  teste("chips: filtro 'sala' mostra só salas", hSala.includes('data-tipo="sala"') && !hSala.includes('data-tipo="npcs"'));
+  const hSem = R.resultadosBusca(av, idx, 'goblina', 'sala');
+  teste('chips: filtro inexistente nos resultados cai em Todos', hSem.includes('data-id="goblina"'));
+  teste('chips: um único tipo não mostra chips', !hSem.includes('chips-filtro'));
+}
+
+// Ranking: ocupantes valem mais que menção no texto (spec: nome → ocupantes → texto)
+{
+  const av = { id: 'oc', bestiario: { goblin: { nome: 'Goblin' } }, locais: { mina: { nome: 'Mina',
+    encontros: [{ area: 'M2 — Caverna', ref: 'bestiario:goblin', qtd: 1 }],
+    areas: [
+      { codigo: 'M1', nome: 'Entrada', texto: 'Há rastros de goblin aqui.' },
+      { codigo: 'M2', nome: 'Caverna', texto: 'Escura.' },
+    ] } } };
+  const h = R.resultadosBusca(av, R.construirIndice(av), 'goblin');
+  teste('ranking: sala que abriga o monstro vem antes da que só o menciona',
+    h.indexOf('data-id="mina:m2"') > -1 && h.indexOf('data-id="mina:m2"') < h.indexOf('data-id="mina:m1"'));
+}
+
+// ---------- Salas: fixadas e recentes ----------
+{
+  const store = {};
+  const orig = { g: sandbox.localStorage.getItem, s: sandbox.localStorage.setItem };
+  const usarMemoria = () => {
+    sandbox.localStorage.getItem = k => (k in store ? store[k] : null);
+    sandbox.localStorage.setItem = (k, v) => { store[k] = String(v); };
+  };
+  const limpar = () => { for (const k of Object.keys(store)) delete store[k]; };
+  const av = { id: 'sx', locais: { cripta: { nome: 'Cripta', areas: [
+    { codigo: 'K7', nome: 'Cripta do Goblin', texto: '' },
+    { codigo: 'K8', nome: '<b>x</b>', texto: '' },
+  ] } } };
+  const lerA = H.lerSalasAcesso, reg = H.registrarSalaRecente, alt = H.alternarSalaFixada, faixa = H.faixaSalas;
+  usarMemoria();
+
+  for (let i = 0; i < 10; i++) reg('sx', 'cripta:s' + i);
+  reg('sx', 'cripta:s5');
+  const rec = lerA('sx').recentes;
+  teste('recentes: ordem, sem duplicata e limite de 8',
+    rec.length === 8 && rec[0] === 'cripta:s5' && new Set(rec).size === 8);
+  limpar();
+  teste('fixar alterna e retorna o novo estado', alt('sx', 'cripta:k7') === true && alt('sx', 'cripta:k7') === false);
+
+  limpar(); store.escudo_salas_sx = '{{';
+  const ruim = lerA('sx');
+  teste('localStorage com JSON corrompido devolve vazio', ruim.recentes.length === 0 && ruim.fixadas.length === 0);
+
+  sandbox.localStorage.getItem = () => { throw new Error('bloqueado'); };
+  sandbox.localStorage.setItem = () => { throw new Error('bloqueado'); };
+  let lancou = false;
+  try { lerA('sx'); reg('sx', 'a:b'); alt('sx', 'a:b'); faixa(av); } catch (_) { lancou = true; }
+  teste('localStorage que lança exceção não quebra', !lancou);
+  usarMemoria(); limpar();
+
+  reg('sx', 'cripta:inexistente');
+  teste('faixa: ignora ids que sumiram dos dados', !faixa(av).includes('inexistente') && faixa(av) === '');
+  limpar();
+  alt('sx', 'cripta:k7'); reg('sx', 'cripta:k7'); reg('sx', 'cripta:k8');
+  const fx = faixa(av);
+  teste('faixa: fixada e recente não duplica', (fx.match(/data-id="cripta:k7"/g) || []).length === 1 && fx.includes('Fixadas') && fx.includes('Recentes'));
+  teste('faixa: escapa HTML no nome', !fx.includes('<b>x</b>') && fx.includes('&lt;b&gt;'));
+  limpar();
+  teste('faixa: sem nada guardado devolve string vazia', faixa(av) === '');
+  teste('faixa: aventura sem salas devolve string vazia', faixa({ id: 'sy', locais: { v: { nome: 'V' } } }) === '');
+
+  sandbox.localStorage.getItem = orig.g; sandbox.localStorage.setItem = orig.s;
+}
+
+// ---------- Salas: integração nas telas ----------
+{
+  const store = {};
+  const orig = { g: sandbox.localStorage.getItem, s: sandbox.localStorage.setItem };
+  sandbox.localStorage.getItem = k => (k in store ? store[k] : null);
+  sandbox.localStorage.setItem = (k, v) => { store[k] = String(v); };
+  const av = { id: 'sz', npcs: { ana: { nome: 'Ana' } }, locais: { cripta: { nome: 'Cripta', tipo: 'Masmorra', areas: [
+    { codigo: 'K7', nome: 'Cripta do Goblin', texto: 'x' }, { codigo: 'K8', nome: 'Salão', texto: 'y' } ] } } };
+  teste('listaLocais sem salas guardadas não mostra faixa nem título "Locais"', !R.listas.locais(av).includes('faixa-salas') && !R.listas.locais(av).includes('>Locais<'));
+  teste('sugestoesFoco sem salas guardadas mantém "Acesso rápido"', R.sugestoesFoco(av).includes('Acesso rápido'));
+  H.alternarSalaFixada('sz', 'cripta:k7');
+  const lista = R.listas.locais(av);
+  teste('listaLocais começa com a faixa quando há fixadas',
+    lista.includes('faixa-salas') && lista.indexOf('faixa-salas') < lista.indexOf('data-id="cripta"'));
+  teste('listaLocais: título "Locais" separa a faixa da lista', lista.indexOf('>Locais<') > lista.indexOf('faixa-salas') && lista.indexOf('>Locais<') < lista.indexOf('data-id="cripta"'));
+  const sug = R.sugestoesFoco(av);
+  teste('sugestoesFoco prefere a faixa quando há fixadas', sug.includes('faixa-salas') && !sug.includes('Acesso rápido'));
+  teste('detalheSala fixada: botão com aria-pressed="true"',
+    /class="sala-fixar"[^>]*aria-pressed="true"/.test(R.detalhes.sala(av, 'cripta:k7')));
+  teste('detalheSala não fixada: botão com aria-pressed="false"',
+    /class="sala-fixar"[^>]*aria-pressed="false"/.test(R.detalhes.sala(av, 'cripta:k8')));
+  sandbox.localStorage.getItem = orig.g; sandbox.localStorage.setItem = orig.s;
 }
 
 console.log('');

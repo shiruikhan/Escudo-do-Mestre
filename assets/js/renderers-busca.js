@@ -17,17 +17,17 @@
     for (const [id, i] of Object.entries(aventura.itens || {}))
       idx.push({ tipo: 'itens', id, label: 'Item', nome: i.nome, sub: i.tipo,
         campos: [normalizar(i.nome), normalizar(i.tipo), normalizar(tp(i.efeito))] });
-    for (const [id, l] of Object.entries(aventura.locais || {}))
-      idx.push({ tipo: 'locais', id, label: 'Local', nome: l.nome, sub: l.tipo,
-        campos: [normalizar(l.nome), normalizar(l.tipo), normalizar(tp(l.resumo)),
-          // quem está no local (nome + área), para achar "onde fica o goblin?"
-          normalizar(ocupantesDoLocal(l).map(o => { const r = resolverRef(o.ref, aventura); return (r ? r.obj.nome : '') + ' ' + o.area; }).join(' ')),
-          ] });
+    for (const [id, l] of Object.entries(aventura.locais || {})) {
+      // quem está no local (nome + área), para achar "onde fica o goblin?"
+      const ocupN = normalizar(ocupantesDoLocal(l).map(o => { const r = resolverRef(o.ref, aventura); return (r ? r.obj.nome : '') + ' ' + o.area; }).join(' '));
+      idx.push({ tipo: 'locais', id, label: 'Local', nome: l.nome, sub: l.tipo, ocupN,
+        campos: [normalizar(l.nome), normalizar(l.tipo), normalizar(tp(l.resumo)), ocupN] });
+    }
     for (const lid of Object.keys(aventura.locais || {})) {
       const l = aventura.locais[lid];
       salasDoLocal(aventura, lid).forEach(({ id, area, rotulo }) => {
         const ocup = ocupantesDaSala(l, rotulo).map(e => { const r = resolverRef(e.ref, aventura); return r ? r.obj.nome : ''; }).join(' ');
-        idx.push({ tipo: 'sala', id, label: 'Sala', nome: rotulo || 'Área', sub: l.nome,
+        idx.push({ tipo: 'sala', id, label: 'Sala', nome: rotulo || 'Área', sub: l.nome, codigoN: normalizar(area.codigo || ''), ocupN: normalizar(ocup),
           campos: [normalizar(rotulo), normalizar(tp(area.texto)), normalizar(tp(area.tesouro)), normalizar(tp(area.armadilha)), normalizar(ocup)] });
       });
     }
@@ -64,10 +64,27 @@
       idx.push({ tipo: 'materiais', id, label: 'Materiais de região', nome: m.nome, sub: m.resumo,
         campos: [normalizar(m.nome), normalizar(m.resumo), normalizar(lista)] });
     }
+    // Campos usados só no ranking: nome e código normalizados.
+    idx.forEach(e => { e.nomeN = normalizar(e.nome || ''); if (e.codigoN == null) e.codigoN = ''; });
     return idx;
   }
 
+  // Relevância de uma entrada para a consulta q (já normalizada):
+  // 4 nome/código exato · 3 começa com (ou palavra do nome começa com) · 2 nome contém · 1.5 ocupantes · 1 outros campos · 0 nada.
+  function pontuar(e, q) {
+    if (!q) return 0;
+    const nome = e.nomeN || '', cod = e.codigoN || '';
+    if (nome === q || (cod && cod === q)) return 4;
+    if (nome.startsWith(q) || (cod && cod.startsWith(q)) || nome.split(/[^a-z0-9]+/).some(w => w.startsWith(q))) return 3;
+    if (nome.includes(q)) return 2;
+    if (e.ocupN && e.ocupN.includes(q)) return 1.5;
+    return e.campos.some(c => c.includes(q)) ? 1 : 0;
+  }
+
   function sugestoesFoco(aventura) {
+    // Salas fixadas/recentes têm prioridade sobre o acesso rápido genérico.
+    const faixa = window.Renderers._.faixaSalas ? window.Renderers._.faixaSalas(aventura) : '';
+    if (faixa) return faixa;
     const grupos = [
       { chave: 'bestiario', tipo: 'bestiario', label: 'Monstro', getSub: b => b.tipo_alinhamento },
       { chave: 'npcs',      tipo: 'npcs',      label: 'NPC',     getSub: n => n.papel || n.local },
@@ -82,20 +99,41 @@
       <ul class="lista-verbetes fade-in">${res.join('')}</ul>`;
   }
 
-  function resultadosBusca(aventura, indice, query) {
+  const PLURAL = { Sala: 'Salas', Local: 'Locais', NPC: 'NPCs', Monstro: 'Monstros', Item: 'Itens', 'Missão': 'Missões',
+    Gancho: 'Ganchos', Guia: 'Guias', 'Condição': 'Condições', Evento: 'Eventos', 'Materiais de região': 'Materiais' };
+
+  // Chips de filtro por tipo: só com 2+ tipos nos resultados.
+  function chipsFiltro(pontuados, ativo) {
+    const por = new Map();
+    for (const { e } of pontuados) {
+      const g = por.get(e.tipo) || { label: e.label, n: 0 };
+      g.n++; por.set(e.tipo, g);
+    }
+    if (por.size < 2) return '';
+    const chip = (tipo, rotulo, ativoAgora) =>
+      `<button type="button" class="chip-filtro" data-filtro-tipo="${window.escHtml(tipo)}" aria-pressed="${ativoAgora}">${window.escHtml(rotulo)}</button>`;
+    return `<div class="chips-filtro">${chip('', 'Todos ' + pontuados.length, !ativo)}${
+      [...por].map(([tipo, g]) => chip(tipo, (PLURAL[g.label] || g.label) + ' ' + g.n, ativo === tipo)).join('')}</div>`;
+  }
+
+  // filtroTipo (opcional): mostra só esse tipo; se ele não existe nos resultados, mostra todos.
+  function resultadosBusca(aventura, indice, query, filtroTipo) {
     const q = normalizar(query);
     if (!q) return '';
-    const res = [];
-    for (const e of indice)
-      if (e.campos.some(c => c.includes(q)))
-        res.push(resultadoDetalhe(e.tipo, e.id, e.nome, e.label, e.sub));
-    if (!res.length) {
+    const pontuados = indice
+      .map((e, i) => ({ e, i, p: pontuar(e, q) }))
+      .filter(x => x.p > 0)
+      .sort((a, b) => b.p - a.p || a.i - b.i);
+    if (!pontuados.length) {
       return `<div class="text-center text-zinc-600 mt-16">
-        <div class="text-4xl mb-3">\u{1F50D}</div>
+        <div class="text-4xl mb-3">🔍</div>
         <p class="text-sm">Nada encontrado para "${window.escHtml(query)}".</p>
       </div>`;
     }
-    return `<p class="rotulo-secao mb-2">${res.length} resultado(s)</p>
+    const ativo = filtroTipo && pontuados.some(x => x.e.tipo === filtroTipo) ? filtroTipo : null;
+    const mostrados = ativo ? pontuados.filter(x => x.e.tipo === ativo) : pontuados;
+    const res = mostrados.map(({ e }) => resultadoDetalhe(e.tipo, e.id, e.nome, e.label, e.sub));
+    return `${chipsFiltro(pontuados, ativo)}<p class="rotulo-secao mb-2">${res.length} resultado(s)</p>
       <ul class="lista-verbetes fade-in">${res.join('')}</ul>`;
   }
 
@@ -242,6 +280,7 @@
     return md.join('\n');
   }
 
+  window.Renderers._.pontuarBusca = pontuar;
   window.Renderers.construirIndice = construirIndice;
   window.Renderers.resultadosBusca = resultadosBusca;
   window.Renderers.sugestoesFoco = sugestoesFoco;
