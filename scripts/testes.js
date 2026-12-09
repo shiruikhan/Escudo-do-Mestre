@@ -437,6 +437,24 @@ teste('lista de combate renderiza combatentes ordenados por iniciativa',
   sandbox.localStorage.getItem = orig.g; sandbox.localStorage.setItem = orig.s;
 }
 
+// ---------- CSS: escala de fontes ----------
+{
+  const css = fs.readFileSync(path.join(ROOT, 'assets', 'css', 'styles.css'), 'utf-8');
+  const literais = [];
+  for (const [, sel, corpo] of css.matchAll(/([^{}]*)\{([^{}]*)\}/g)) {
+    // Campos de formulário mantêm 16px: o iOS dá zoom automático em campos com fonte menor.
+    if (/\b(input|select|textarea)\b/.test(sel)) continue;
+    for (const m of corpo.matchAll(/font-size:\s*(\d+(?:\.\d+)?)px/g)) literais.push(+m[1]);
+    for (const m of corpo.matchAll(/font:\s*\d+\s+(\d+(?:\.\d+)?)px/g)) literais.push(+m[1]);
+  }
+  const escalados = [...css.matchAll(/calc\(\s*(\d+(?:\.\d+)?)px\s*\*\s*var\(--esc-fonte\)/g)].map(m => +m[1]);
+  teste('CSS: nenhum font-size/font >=15px fica fora do calc com --esc-fonte', literais.filter(n => n >= 15).length === 0);
+  teste('CSS: tamanhos de 12 a 14px não são escalados', !escalados.some(n => n < 15));
+  teste('CSS: --esc-fonte vale 1 no :root', /:root\s*\{[^}]*--esc-fonte:\s*1\s*;/.test(css));
+  // O piso de 11px é o rótulo que já existia (.verbete-dado small); a escala nunca cria fonte menor que 12px.
+  teste('CSS: fontes escaladas ficam >=12px e nenhuma fonte literal fica abaixo de 11px', literais.every(n => n >= 11) && escalados.every(n => n * 0.9 >= 12));
+}
+
 console.log('');
 if (falhas) {
   console.error(`${falhas}/${total} teste(s) falharam.`);
