@@ -351,6 +351,19 @@ teste('lista de combate renderiza combatentes ordenados por iniciativa',
   teste('chips: um único tipo não mostra chips', !hSem.includes('chips-filtro'));
 }
 
+// Ranking: ocupantes valem mais que menção no texto (spec: nome → ocupantes → texto)
+{
+  const av = { id: 'oc', bestiario: { goblin: { nome: 'Goblin' } }, locais: { mina: { nome: 'Mina',
+    encontros: [{ area: 'M2 — Caverna', ref: 'bestiario:goblin', qtd: 1 }],
+    areas: [
+      { codigo: 'M1', nome: 'Entrada', texto: 'Há rastros de goblin aqui.' },
+      { codigo: 'M2', nome: 'Caverna', texto: 'Escura.' },
+    ] } } };
+  const h = R.resultadosBusca(av, R.construirIndice(av), 'goblin');
+  teste('ranking: sala que abriga o monstro vem antes da que só o menciona',
+    h.indexOf('data-id="mina:m2"') > -1 && h.indexOf('data-id="mina:m2"') < h.indexOf('data-id="mina:m1"'));
+}
+
 // ---------- Salas: fixadas e recentes ----------
 {
   const store = {};
@@ -408,12 +421,13 @@ teste('lista de combate renderiza combatentes ordenados por iniciativa',
   sandbox.localStorage.setItem = (k, v) => { store[k] = String(v); };
   const av = { id: 'sz', npcs: { ana: { nome: 'Ana' } }, locais: { cripta: { nome: 'Cripta', tipo: 'Masmorra', areas: [
     { codigo: 'K7', nome: 'Cripta do Goblin', texto: 'x' }, { codigo: 'K8', nome: 'Salão', texto: 'y' } ] } } };
-  teste('listaLocais sem salas guardadas não mostra faixa', !R.listas.locais(av).includes('faixa-salas'));
+  teste('listaLocais sem salas guardadas não mostra faixa nem título "Locais"', !R.listas.locais(av).includes('faixa-salas') && !R.listas.locais(av).includes('>Locais<'));
   teste('sugestoesFoco sem salas guardadas mantém "Acesso rápido"', R.sugestoesFoco(av).includes('Acesso rápido'));
   H.alternarSalaFixada('sz', 'cripta:k7');
   const lista = R.listas.locais(av);
   teste('listaLocais começa com a faixa quando há fixadas',
     lista.includes('faixa-salas') && lista.indexOf('faixa-salas') < lista.indexOf('data-id="cripta"'));
+  teste('listaLocais: título "Locais" separa a faixa da lista', lista.indexOf('>Locais<') > lista.indexOf('faixa-salas') && lista.indexOf('>Locais<') < lista.indexOf('data-id="cripta"'));
   const sug = R.sugestoesFoco(av);
   teste('sugestoesFoco prefere a faixa quando há fixadas', sug.includes('faixa-salas') && !sug.includes('Acesso rápido'));
   teste('detalheSala fixada: botão com aria-pressed="true"',

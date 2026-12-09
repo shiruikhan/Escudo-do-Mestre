@@ -17,17 +17,17 @@
     for (const [id, i] of Object.entries(aventura.itens || {}))
       idx.push({ tipo: 'itens', id, label: 'Item', nome: i.nome, sub: i.tipo,
         campos: [normalizar(i.nome), normalizar(i.tipo), normalizar(tp(i.efeito))] });
-    for (const [id, l] of Object.entries(aventura.locais || {}))
-      idx.push({ tipo: 'locais', id, label: 'Local', nome: l.nome, sub: l.tipo,
-        campos: [normalizar(l.nome), normalizar(l.tipo), normalizar(tp(l.resumo)),
-          // quem está no local (nome + área), para achar "onde fica o goblin?"
-          normalizar(ocupantesDoLocal(l).map(o => { const r = resolverRef(o.ref, aventura); return (r ? r.obj.nome : '') + ' ' + o.area; }).join(' ')),
-          ] });
+    for (const [id, l] of Object.entries(aventura.locais || {})) {
+      // quem está no local (nome + área), para achar "onde fica o goblin?"
+      const ocupN = normalizar(ocupantesDoLocal(l).map(o => { const r = resolverRef(o.ref, aventura); return (r ? r.obj.nome : '') + ' ' + o.area; }).join(' '));
+      idx.push({ tipo: 'locais', id, label: 'Local', nome: l.nome, sub: l.tipo, ocupN,
+        campos: [normalizar(l.nome), normalizar(l.tipo), normalizar(tp(l.resumo)), ocupN] });
+    }
     for (const lid of Object.keys(aventura.locais || {})) {
       const l = aventura.locais[lid];
       salasDoLocal(aventura, lid).forEach(({ id, area, rotulo }) => {
         const ocup = ocupantesDaSala(l, rotulo).map(e => { const r = resolverRef(e.ref, aventura); return r ? r.obj.nome : ''; }).join(' ');
-        idx.push({ tipo: 'sala', id, label: 'Sala', nome: rotulo || 'Área', sub: l.nome, codigoN: normalizar(area.codigo || ''),
+        idx.push({ tipo: 'sala', id, label: 'Sala', nome: rotulo || 'Área', sub: l.nome, codigoN: normalizar(area.codigo || ''), ocupN: normalizar(ocup),
           campos: [normalizar(rotulo), normalizar(tp(area.texto)), normalizar(tp(area.tesouro)), normalizar(tp(area.armadilha)), normalizar(ocup)] });
       });
     }
@@ -70,13 +70,14 @@
   }
 
   // Relevância de uma entrada para a consulta q (já normalizada):
-  // 4 nome/código exato · 3 começa com (ou palavra do nome começa com) · 2 nome contém · 1 outros campos · 0 nada.
+  // 4 nome/código exato · 3 começa com (ou palavra do nome começa com) · 2 nome contém · 1.5 ocupantes · 1 outros campos · 0 nada.
   function pontuar(e, q) {
     if (!q) return 0;
     const nome = e.nomeN || '', cod = e.codigoN || '';
     if (nome === q || (cod && cod === q)) return 4;
     if (nome.startsWith(q) || (cod && cod.startsWith(q)) || nome.split(/[^a-z0-9]+/).some(w => w.startsWith(q))) return 3;
     if (nome.includes(q)) return 2;
+    if (e.ocupN && e.ocupN.includes(q)) return 1.5;
     return e.campos.some(c => c.includes(q)) ? 1 : 0;
   }
 

@@ -14,7 +14,9 @@
       [l.tipo, explorados[l.id] ? '✓ Explorado' : null].filter(Boolean).join(' · '),
       l.nivel_sugerido && l.nivel_sugerido !== '—' ? `Nível sugerido ${l.nivel_sugerido}` : null,
     ], null, aventura)).join('');
-    return faixaSalas(aventura) + listaVerbetes(cards);
+    const faixa = faixaSalas(aventura);
+    // Com a faixa no topo, a lista de locais precisa de título próprio para não se confundir com "Recentes".
+    return faixa + (faixa ? '<p class="rotulo-secao mb-2">Locais</p>' : '') + listaVerbetes(cards);
   }
 
   // Lista de salas do local: cada linha abre a sala (tipo "sala").

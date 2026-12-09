@@ -454,9 +454,14 @@
   }
 
   // ---------- Navegação ----------
-  function irParaAba(aba) {
+  // Esvazia o campo de busca e o filtro de tipo dos chips (o filtro não deve vazar para a próxima busca).
+  function limparBusca() {
     if (el.busca) el.busca.value = '';
     state.filtroBusca = null;
+  }
+
+  function irParaAba(aba) {
+    limparBusca();
     resetPilha = true;
     state.aba = aba;
     navegar(aba);
@@ -777,7 +782,7 @@
       if (irAba) { irParaAba(irAba.dataset.aba); return; }
 
       const abrir = e.target.closest('.open-detail');
-      if (abrir) { if (el.busca) el.busca.value = ''; drillDown(abrir.dataset.tipo, abrir.dataset.id); return; }
+      if (abrir) { limparBusca(); drillDown(abrir.dataset.tipo, abrir.dataset.id); return; }
 
       const link = e.target.closest('.drill-link');
       if (link) { drillDown(link.dataset.tipo, link.dataset.id); return; }
