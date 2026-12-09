@@ -318,6 +318,30 @@ teste('lista de combate renderiza combatentes ordenados por iniciativa',
     H.blocoLiberaForja(av.locais.covil, av, 'x').includes('data-id="dragao"') && H.blocoLiberaForja(av.locais.bosque, av, 'x') === '');
 }
 
+// ---------- Ranking da busca ----------
+{
+  const av = {
+    id: 'rk', bestiario: {},
+    npcs: { goblina: { nome: 'Goblina', papel: 'Mercadora' } },
+    locais: { cripta: { nome: 'Cripta', areas: [
+      { codigo: 'K8', nome: 'Salão', texto: 'Porta para k7 e um goblin escondido.' },
+      { codigo: 'K7', nome: 'Cripta do Goblin', texto: 'Silêncio.' },
+    ] } },
+  };
+  const idx = R.construirIndice(av);
+  const k7 = idx.find(e => e.tipo === 'sala' && e.id === 'cripta:k7');
+  const k8 = idx.find(e => e.tipo === 'sala' && e.id === 'cripta:k8');
+  const pt = H.pontuarBusca;
+  teste('pontuar: código exato vale mais que menção no texto', !!pt && pt(k7, 'k7') === 4 && pt(k8, 'k7') === 1);
+  const h = R.resultadosBusca(av, idx, 'goblin');
+  teste("busca 'goblin' ordena nome antes de texto",
+    h.indexOf('data-id="cripta:k7"') > -1 && h.indexOf('data-id="cripta:k7"') < h.indexOf('data-id="cripta:k8"'));
+  teste("busca 'k7' em minúscula acha a sala pelo código", R.resultadosBusca(av, idx, 'k7').includes('data-id="cripta:k7"'));
+  teste('ranking não muda o conjunto de resultados',
+    (h.match(/<li>/g) || []).length === idx.filter(e => e.campos.some(c => c.includes('goblin'))).length);
+  teste('termo de uma letra não quebra', typeof R.resultadosBusca(av, idx, 'g') === 'string');
+}
+
 console.log('');
 if (falhas) {
   console.error(`${falhas}/${total} teste(s) falharam.`);

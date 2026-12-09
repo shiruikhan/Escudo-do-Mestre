@@ -27,7 +27,7 @@
       const l = aventura.locais[lid];
       salasDoLocal(aventura, lid).forEach(({ id, area, rotulo }) => {
         const ocup = ocupantesDaSala(l, rotulo).map(e => { const r = resolverRef(e.ref, aventura); return r ? r.obj.nome : ''; }).join(' ');
-        idx.push({ tipo: 'sala', id, label: 'Sala', nome: rotulo || 'Área', sub: l.nome,
+        idx.push({ tipo: 'sala', id, label: 'Sala', nome: rotulo || 'Área', sub: l.nome, codigoN: normalizar(area.codigo || ''),
           campos: [normalizar(rotulo), normalizar(tp(area.texto)), normalizar(tp(area.tesouro)), normalizar(tp(area.armadilha)), normalizar(ocup)] });
       });
     }
@@ -64,7 +64,20 @@
       idx.push({ tipo: 'materiais', id, label: 'Materiais de região', nome: m.nome, sub: m.resumo,
         campos: [normalizar(m.nome), normalizar(m.resumo), normalizar(lista)] });
     }
+    // Campos usados só no ranking: nome e código normalizados.
+    idx.forEach(e => { e.nomeN = normalizar(e.nome || ''); if (e.codigoN == null) e.codigoN = ''; });
     return idx;
+  }
+
+  // Relevância de uma entrada para a consulta q (já normalizada):
+  // 4 nome/código exato · 3 começa com (ou palavra do nome começa com) · 2 nome contém · 1 outros campos · 0 nada.
+  function pontuar(e, q) {
+    if (!q) return 0;
+    const nome = e.nomeN || '', cod = e.codigoN || '';
+    if (nome === q || (cod && cod === q)) return 4;
+    if (nome.startsWith(q) || (cod && cod.startsWith(q)) || nome.split(/[^a-z0-9]+/).some(w => w.startsWith(q))) return 3;
+    if (nome.includes(q)) return 2;
+    return e.campos.some(c => c.includes(q)) ? 1 : 0;
   }
 
   function sugestoesFoco(aventura) {
@@ -85,10 +98,11 @@
   function resultadosBusca(aventura, indice, query) {
     const q = normalizar(query);
     if (!q) return '';
-    const res = [];
-    for (const e of indice)
-      if (e.campos.some(c => c.includes(q)))
-        res.push(resultadoDetalhe(e.tipo, e.id, e.nome, e.label, e.sub));
+    const res = indice
+      .map((e, i) => ({ e, i, p: pontuar(e, q) }))
+      .filter(x => x.p > 0)
+      .sort((a, b) => b.p - a.p || a.i - b.i)
+      .map(({ e }) => resultadoDetalhe(e.tipo, e.id, e.nome, e.label, e.sub));
     if (!res.length) {
       return `<div class="text-center text-zinc-600 mt-16">
         <div class="text-4xl mb-3">\u{1F50D}</div>
@@ -242,6 +256,7 @@
     return md.join('\n');
   }
 
+  window.Renderers._.pontuarBusca = pontuar;
   window.Renderers.construirIndice = construirIndice;
   window.Renderers.resultadosBusca = resultadosBusca;
   window.Renderers.sugestoesFoco = sugestoesFoco;
