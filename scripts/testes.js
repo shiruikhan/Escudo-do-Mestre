@@ -28,7 +28,7 @@ const sandbox = {
 sandbox.window = sandbox; // window === globalThis do sandbox
 vm.createContext(sandbox);
 
-for (const f of ['utils.js', 'marcadores.js', 'renderers-core.js', 'renderers-livro.js', 'renderers-materiais.js', 'renderers-busca.js', 'renderers-combate.js', 'sync.js']) {
+for (const f of ['utils.js', 'marcadores.js', 'renderers-core.js', 'renderers-salas-acesso.js', 'renderers-livro.js', 'renderers-materiais.js', 'renderers-busca.js', 'renderers-combate.js', 'sync.js']) {
   vm.runInContext(fs.readFileSync(JS(f), 'utf-8'), sandbox, { filename: f });
 }
 
@@ -349,6 +349,55 @@ teste('lista de combate renderiza combatentes ordenados por iniciativa',
   const hSem = R.resultadosBusca(av, idx, 'goblina', 'sala');
   teste('chips: filtro inexistente nos resultados cai em Todos', hSem.includes('data-id="goblina"'));
   teste('chips: um único tipo não mostra chips', !hSem.includes('chips-filtro'));
+}
+
+// ---------- Salas: fixadas e recentes ----------
+{
+  const store = {};
+  const orig = { g: sandbox.localStorage.getItem, s: sandbox.localStorage.setItem };
+  const usarMemoria = () => {
+    sandbox.localStorage.getItem = k => (k in store ? store[k] : null);
+    sandbox.localStorage.setItem = (k, v) => { store[k] = String(v); };
+  };
+  const limpar = () => { for (const k of Object.keys(store)) delete store[k]; };
+  const av = { id: 'sx', locais: { cripta: { nome: 'Cripta', areas: [
+    { codigo: 'K7', nome: 'Cripta do Goblin', texto: '' },
+    { codigo: 'K8', nome: '<b>x</b>', texto: '' },
+  ] } } };
+  const lerA = H.lerSalasAcesso, reg = H.registrarSalaRecente, alt = H.alternarSalaFixada, faixa = H.faixaSalas;
+  usarMemoria();
+
+  for (let i = 0; i < 10; i++) reg('sx', 'cripta:s' + i);
+  reg('sx', 'cripta:s5');
+  const rec = lerA('sx').recentes;
+  teste('recentes: ordem, sem duplicata e limite de 8',
+    rec.length === 8 && rec[0] === 'cripta:s5' && new Set(rec).size === 8);
+  limpar();
+  teste('fixar alterna e retorna o novo estado', alt('sx', 'cripta:k7') === true && alt('sx', 'cripta:k7') === false);
+
+  limpar(); store.escudo_salas_sx = '{{';
+  const ruim = lerA('sx');
+  teste('localStorage com JSON corrompido devolve vazio', ruim.recentes.length === 0 && ruim.fixadas.length === 0);
+
+  sandbox.localStorage.getItem = () => { throw new Error('bloqueado'); };
+  sandbox.localStorage.setItem = () => { throw new Error('bloqueado'); };
+  let lancou = false;
+  try { lerA('sx'); reg('sx', 'a:b'); alt('sx', 'a:b'); faixa(av); } catch (_) { lancou = true; }
+  teste('localStorage que lança exceção não quebra', !lancou);
+  usarMemoria(); limpar();
+
+  reg('sx', 'cripta:inexistente');
+  teste('faixa: ignora ids que sumiram dos dados', !faixa(av).includes('inexistente') && faixa(av) === '');
+  limpar();
+  alt('sx', 'cripta:k7'); reg('sx', 'cripta:k7'); reg('sx', 'cripta:k8');
+  const fx = faixa(av);
+  teste('faixa: fixada e recente não duplica', (fx.match(/data-id="cripta:k7"/g) || []).length === 1 && fx.includes('Fixadas') && fx.includes('Recentes'));
+  teste('faixa: escapa HTML no nome', !fx.includes('<b>x</b>') && fx.includes('&lt;b&gt;'));
+  limpar();
+  teste('faixa: sem nada guardado devolve string vazia', faixa(av) === '');
+  teste('faixa: aventura sem salas devolve string vazia', faixa({ id: 'sy', locais: { v: { nome: 'V' } } }) === '');
+
+  sandbox.localStorage.getItem = orig.g; sandbox.localStorage.setItem = orig.s;
 }
 
 console.log('');
