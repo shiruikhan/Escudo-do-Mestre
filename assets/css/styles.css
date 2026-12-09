@@ -658,7 +658,7 @@ body.com-nav .toast { bottom: calc(var(--barra-nav) + env(safe-area-inset-bottom
   outline: none;
   padding: var(--space-3) var(--space-4);
   font-family: var(--font-livro);
-  font-size: calc(17px * var(--esc-fonte));
+  font-size: max(16px, calc(17px * var(--esc-fonte)));   /* campo de texto: nunca < 16px (zoom do iOS) */
   line-height: calc(26px * var(--esc-fonte));
   color: var(--tinta);
 }
@@ -1062,6 +1062,7 @@ ol.livro-lista { list-style: decimal; }
 /* Margem lateral do <main> segue --space-4 (e não os 16px fixos do Tailwind), para
    continuar alinhada às ilustrações de borda a borda, que cancelam --space-4. */
 #conteudo, main.flex-1 { padding-inline: var(--space-4); }
+#conteudo { padding-top: var(--space-4); }   /* as ilustrações cancelam o topo com -1 * --space-4 */
 
 @media (max-width: 380px) {
   :root {

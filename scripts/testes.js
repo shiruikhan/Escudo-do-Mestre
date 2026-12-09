@@ -461,6 +461,23 @@ teste('lista de combate renderiza combatentes ordenados por iniciativa',
     /--space-3:\s*10px/.test(media) && /--space-4:\s*12px/.test(media) && /--space-5:\s*18px/.test(media) && /--space-6:\s*24px/.test(media) &&
     !/--space-[12]:/.test(media) && !/--alvo-toque/.test(media));
   teste('CSS: o <main> usa --space-4 nas laterais', /#conteudo[^{]*\{[^}]*padding-inline:\s*var\(--space-4\)/.test(css));
+  // As ilustrações cancelam o topo com -1 * --space-4; sem o mesmo valor no topo do #conteudo sobra uma faixa de 4px.
+  teste('CSS: o #conteudo usa --space-4 também no topo (ilustração sem faixa)', /#conteudo\s*\{[^}]*padding-top:\s*var\(--space-4\)/.test(css));
+
+  // Campos de formulário nunca descem de 16px (o iOS dá zoom ao focar campo menor).
+  const camposForm = ['.busca-input', '.cb-input', '.trilha-select', '.trilha-campo input', '.painel-notas-texto'];
+  const fonteDe = alvo => {
+    for (const [, sel, corpo] of css.matchAll(/([^{}]*)\{([^{}]*)\}/g)) {
+      if (sel.trim().split(/\s*,\s*/).some(s => s.endsWith(alvo))) {
+        const m = corpo.match(/font-size:\s*([^;]+);/) || corpo.match(/font:\s*\d+\s+([^\s;\/]+)/);
+        if (m) return m[1].trim();
+      }
+    }
+    return null;
+  };
+  // (.trilha-select já tinha 15px antes da escala; o piso aqui é "a escala não encolhe o campo".)
+  const okCampo = v => !!v && (/^(1[5-9]|[2-9]\d)(\.\d+)?px$/.test(v) || /^max\(\s*16px/.test(v));
+  teste('CSS: a escala não encolhe campos de formulário (o textarea de anotações usa max(16px, …))', camposForm.every(c => okCampo(fonteDe(c))));
 }
 
 console.log('');
