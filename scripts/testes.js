@@ -28,7 +28,7 @@ const sandbox = {
 sandbox.window = sandbox; // window === globalThis do sandbox
 vm.createContext(sandbox);
 
-for (const f of ['utils.js', 'marcadores.js', 'renderers-core.js', 'renderers-salas-acesso.js', 'renderers-livro.js', 'renderers-materiais.js', 'renderers-busca.js', 'renderers-combate.js', 'sync.js']) {
+for (const f of ['utils.js', 'marcadores.js', 'renderers-core.js', 'renderers-salas-acesso.js', 'renderers-locais.js', 'renderers-livro.js', 'renderers-materiais.js', 'renderers-busca.js', 'renderers-combate.js', 'sync.js']) {
   vm.runInContext(fs.readFileSync(JS(f), 'utf-8'), sandbox, { filename: f });
 }
 
@@ -397,6 +397,29 @@ teste('lista de combate renderiza combatentes ordenados por iniciativa',
   teste('faixa: sem nada guardado devolve string vazia', faixa(av) === '');
   teste('faixa: aventura sem salas devolve string vazia', faixa({ id: 'sy', locais: { v: { nome: 'V' } } }) === '');
 
+  sandbox.localStorage.getItem = orig.g; sandbox.localStorage.setItem = orig.s;
+}
+
+// ---------- Salas: integração nas telas ----------
+{
+  const store = {};
+  const orig = { g: sandbox.localStorage.getItem, s: sandbox.localStorage.setItem };
+  sandbox.localStorage.getItem = k => (k in store ? store[k] : null);
+  sandbox.localStorage.setItem = (k, v) => { store[k] = String(v); };
+  const av = { id: 'sz', npcs: { ana: { nome: 'Ana' } }, locais: { cripta: { nome: 'Cripta', tipo: 'Masmorra', areas: [
+    { codigo: 'K7', nome: 'Cripta do Goblin', texto: 'x' }, { codigo: 'K8', nome: 'Salão', texto: 'y' } ] } } };
+  teste('listaLocais sem salas guardadas não mostra faixa', !R.listas.locais(av).includes('faixa-salas'));
+  teste('sugestoesFoco sem salas guardadas mantém "Acesso rápido"', R.sugestoesFoco(av).includes('Acesso rápido'));
+  H.alternarSalaFixada('sz', 'cripta:k7');
+  const lista = R.listas.locais(av);
+  teste('listaLocais começa com a faixa quando há fixadas',
+    lista.includes('faixa-salas') && lista.indexOf('faixa-salas') < lista.indexOf('data-id="cripta"'));
+  const sug = R.sugestoesFoco(av);
+  teste('sugestoesFoco prefere a faixa quando há fixadas', sug.includes('faixa-salas') && !sug.includes('Acesso rápido'));
+  teste('detalheSala fixada: botão com aria-pressed="true"',
+    /class="sala-fixar"[^>]*aria-pressed="true"/.test(R.detalhes.sala(av, 'cripta:k7')));
+  teste('detalheSala não fixada: botão com aria-pressed="false"',
+    /class="sala-fixar"[^>]*aria-pressed="false"/.test(R.detalhes.sala(av, 'cripta:k8')));
   sandbox.localStorage.getItem = orig.g; sandbox.localStorage.setItem = orig.s;
 }
 

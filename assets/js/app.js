@@ -450,6 +450,7 @@
     el.conteudo.scrollTop = 0;
     window.scrollTo(0, 0);
     salvarPosicao();
+    if (state.foco && state.foco.tipo === 'sala') window.Renderers._.registrarSalaRecente(state.aventura.id || '', state.foco.id);
   }
 
   // ---------- Navegação ----------
@@ -760,6 +761,14 @@
 
       // Barra fixa da página (Livro, fichas, locais) abre a folha de seções.
       if (e.target.closest('[data-secoes]')) { abrirSecoes(); return; }
+
+      const fixar = e.target.closest('.sala-fixar');
+      if (fixar) {
+        const ficou = window.Renderers._.alternarSalaFixada(state.aventura.id || '', fixar.dataset.id);
+        fixar.setAttribute('aria-pressed', String(ficou));
+        fixar.textContent = ficou ? '★ Fixada' : '☆ Fixar';
+        return;
+      }
 
       const filtro = e.target.closest('.chip-filtro');
       if (filtro) { state.filtroBusca = filtro.dataset.filtroTipo || null; buscar(); return; }

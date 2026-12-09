@@ -81,6 +81,9 @@
   }
 
   function sugestoesFoco(aventura) {
+    // Salas fixadas/recentes têm prioridade sobre o acesso rápido genérico.
+    const faixa = window.Renderers._.faixaSalas ? window.Renderers._.faixaSalas(aventura) : '';
+    if (faixa) return faixa;
     const grupos = [
       { chave: 'bestiario', tipo: 'bestiario', label: 'Monstro', getSub: b => b.tipo_alinhamento },
       { chave: 'npcs',      tipo: 'npcs',      label: 'NPC',     getSub: n => n.papel || n.local },

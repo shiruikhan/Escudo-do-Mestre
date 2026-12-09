@@ -4,7 +4,7 @@
 
   const escHtml = window.escHtml;
   const { parseLinks } = window.Renderers;
-  const { ilustracao, paginaDetalhe, cabecalhoDetalhe, tituloSecao, campo, listaVerbetes, dicParaArray, itemListaCard, vazio, blocoOcupantes, textoPlano, salasDoLocal, resolverSala, ocupantesDaSala, linhaOcupante, resolverRef, lerSessao, blocoLiberaForja } = window.Renderers._;
+  const { ilustracao, paginaDetalhe, cabecalhoDetalhe, tituloSecao, campo, listaVerbetes, dicParaArray, itemListaCard, vazio, blocoOcupantes, textoPlano, salasDoLocal, resolverSala, ocupantesDaSala, linhaOcupante, resolverRef, lerSessao, blocoLiberaForja, lerSalasAcesso, faixaSalas } = window.Renderers._;
 
   function listaLocais(aventura) {
     const itens = dicParaArray(aventura.locais);
@@ -14,7 +14,7 @@
       [l.tipo, explorados[l.id] ? '✓ Explorado' : null].filter(Boolean).join(' · '),
       l.nivel_sugerido && l.nivel_sugerido !== '—' ? `Nível sugerido ${l.nivel_sugerido}` : null,
     ], null, aventura)).join('');
-    return listaVerbetes(cards);
+    return faixaSalas(aventura) + listaVerbetes(cards);
   }
 
   // Lista de salas do local: cada linha abre a sala (tipo "sala").
@@ -57,8 +57,12 @@
     const nav = (s, rotulo) => s
       ? `<button type="button" class="open-detail sala-nav" data-tipo="sala" data-id="${escHtml(s.id)}"><span class="rotulo-secao block">${rotulo}</span><span class="block text-[15px] font-bold text-amber-400 truncate">${escHtml(s.rotulo || 'Área')}</span></button>`
       : '<span></span>';
+    const fixada = lerSalasAcesso(aventura.id || '').fixadas.includes(sala.id);
     const cabeca = `
-      <button type="button" class="chip-link" data-tipo="locais" data-id="${escHtml(sala.lid)}">${escHtml(l.nome)}</button>
+      <div class="sala-topo">
+        <button type="button" class="chip-link" data-tipo="locais" data-id="${escHtml(sala.lid)}">${escHtml(l.nome)}</button>
+        <button type="button" class="sala-fixar" data-id="${escHtml(sala.id)}" aria-pressed="${fixada}" aria-label="Fixar sala">${fixada ? '★ Fixada' : '☆ Fixar'}</button>
+      </div>
       ${cabecalhoDetalhe(`Sala ${posicao} de ${total}`, sala.rotulo || 'Área')}`;
     const corpo = `
       ${a.texto ? `<p class="texto-livro">${parseLinks(a.texto, aventura)}</p>` : ''}

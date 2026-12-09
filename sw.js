@@ -15,7 +15,7 @@
 
 'use strict';
 
-const CACHE_VERSION = 'v20';
+const CACHE_VERSION = 'v21';
 const CACHE_NAME = 'escudo-do-mestre-' + CACHE_VERSION;
 
 const CORE_ASSETS = [
@@ -38,6 +38,7 @@ const CORE_ASSETS = [
   'assets/js/renderers-locais.js',
   'assets/js/renderers-materiais.js',
   'assets/js/renderers-npcs-itens.js',
+  'assets/js/renderers-salas-acesso.js',
   'assets/js/spotify.js',
   'assets/js/sync.js',
   'assets/js/trilha.js',
