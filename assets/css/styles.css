@@ -1057,3 +1057,18 @@ ol.livro-lista { list-style: decimal; }
 .livro-sumario-nome { display: block; font-family: var(--font-livro); font-weight: 700; font-size: calc(18px * var(--esc-fonte)); line-height: calc(24px * var(--esc-fonte)); color: var(--tinta); }
 
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+/* ---------- Telas estreitas (ex.: Galaxy S26, ~360px) ---------- */
+/* Margem lateral do <main> segue --space-4 (e não os 16px fixos do Tailwind), para
+   continuar alinhada às ilustrações de borda a borda, que cancelam --space-4. */
+#conteudo, main.flex-1 { padding-inline: var(--space-4); }
+
+@media (max-width: 380px) {
+  :root {
+    --esc-fonte: .9;   /* só fontes de 15px ou mais escalam */
+    --space-3: 10px;
+    --space-4: 12px;
+    --space-5: 18px;
+    --space-6: 24px;
+  }
+}

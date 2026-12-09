@@ -453,6 +453,14 @@ teste('lista de combate renderiza combatentes ordenados por iniciativa',
   teste('CSS: --esc-fonte vale 1 no :root', /:root\s*\{[^}]*--esc-fonte:\s*1\s*;/.test(css));
   // O piso de 11px é o rótulo que já existia (.verbete-dado small); a escala nunca cria fonte menor que 12px.
   teste('CSS: fontes escaladas ficam >=12px e nenhuma fonte literal fica abaixo de 11px', literais.every(n => n >= 11) && escalados.every(n => n * 0.9 >= 12));
+
+  // Telas estreitas (<=380px): escala de fonte, espaçamento e margem lateral
+  const media = (css.match(/@media\s*\(max-width:\s*380px\)\s*\{([\s\S]*?)\r?\n\}/) || [])[1] || '';
+  teste('CSS: em <=380px --esc-fonte vale .9', /--esc-fonte:\s*\.9\s*;/.test(media));
+  teste('CSS: em <=380px --space-3 a --space-6 encolhem; --space-1/2 e --alvo-toque ficam',
+    /--space-3:\s*10px/.test(media) && /--space-4:\s*12px/.test(media) && /--space-5:\s*18px/.test(media) && /--space-6:\s*24px/.test(media) &&
+    !/--space-[12]:/.test(media) && !/--alvo-toque/.test(media));
+  teste('CSS: o <main> usa --space-4 nas laterais', /#conteudo[^{]*\{[^}]*padding-inline:\s*var\(--space-4\)/.test(css));
 }
 
 console.log('');
