@@ -95,21 +95,41 @@
       <ul class="lista-verbetes fade-in">${res.join('')}</ul>`;
   }
 
-  function resultadosBusca(aventura, indice, query) {
+  const PLURAL = { Sala: 'Salas', Local: 'Locais', NPC: 'NPCs', Monstro: 'Monstros', Item: 'Itens', 'Missão': 'Missões',
+    Gancho: 'Ganchos', Guia: 'Guias', 'Condição': 'Condições', Evento: 'Eventos', 'Materiais de região': 'Materiais' };
+
+  // Chips de filtro por tipo: só com 2+ tipos nos resultados.
+  function chipsFiltro(pontuados, ativo) {
+    const por = new Map();
+    for (const { e } of pontuados) {
+      const g = por.get(e.tipo) || { label: e.label, n: 0 };
+      g.n++; por.set(e.tipo, g);
+    }
+    if (por.size < 2) return '';
+    const chip = (tipo, rotulo, ativoAgora) =>
+      `<button type="button" class="chip-filtro" data-filtro-tipo="${window.escHtml(tipo)}" aria-pressed="${ativoAgora}">${window.escHtml(rotulo)}</button>`;
+    return `<div class="chips-filtro">${chip('', 'Todos ' + pontuados.length, !ativo)}${
+      [...por].map(([tipo, g]) => chip(tipo, (PLURAL[g.label] || g.label) + ' ' + g.n, ativo === tipo)).join('')}</div>`;
+  }
+
+  // filtroTipo (opcional): mostra só esse tipo; se ele não existe nos resultados, mostra todos.
+  function resultadosBusca(aventura, indice, query, filtroTipo) {
     const q = normalizar(query);
     if (!q) return '';
-    const res = indice
+    const pontuados = indice
       .map((e, i) => ({ e, i, p: pontuar(e, q) }))
       .filter(x => x.p > 0)
-      .sort((a, b) => b.p - a.p || a.i - b.i)
-      .map(({ e }) => resultadoDetalhe(e.tipo, e.id, e.nome, e.label, e.sub));
-    if (!res.length) {
+      .sort((a, b) => b.p - a.p || a.i - b.i);
+    if (!pontuados.length) {
       return `<div class="text-center text-zinc-600 mt-16">
-        <div class="text-4xl mb-3">\u{1F50D}</div>
+        <div class="text-4xl mb-3">🔍</div>
         <p class="text-sm">Nada encontrado para "${window.escHtml(query)}".</p>
       </div>`;
     }
-    return `<p class="rotulo-secao mb-2">${res.length} resultado(s)</p>
+    const ativo = filtroTipo && pontuados.some(x => x.e.tipo === filtroTipo) ? filtroTipo : null;
+    const mostrados = ativo ? pontuados.filter(x => x.e.tipo === ativo) : pontuados;
+    const res = mostrados.map(({ e }) => resultadoDetalhe(e.tipo, e.id, e.nome, e.label, e.sub));
+    return `${chipsFiltro(pontuados, ativo)}<p class="rotulo-secao mb-2">${res.length} resultado(s)</p>
       <ul class="lista-verbetes fade-in">${res.join('')}</ul>`;
   }
 

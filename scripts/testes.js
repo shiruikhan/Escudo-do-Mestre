@@ -340,6 +340,15 @@ teste('lista de combate renderiza combatentes ordenados por iniciativa',
   teste('ranking não muda o conjunto de resultados',
     (h.match(/<li>/g) || []).length === idx.filter(e => e.campos.some(c => c.includes('goblin'))).length);
   teste('termo de uma letra não quebra', typeof R.resultadosBusca(av, idx, 'g') === 'string');
+
+  // Chips de filtro por tipo
+  teste('chips: aparecem com 2+ tipos e marcam "Todos" como ativo',
+    /data-filtro-tipo="sala"/.test(h) && /data-filtro-tipo=""[^>]*aria-pressed="true"/.test(h));
+  const hSala = R.resultadosBusca(av, idx, 'goblin', 'sala');
+  teste("chips: filtro 'sala' mostra só salas", hSala.includes('data-tipo="sala"') && !hSala.includes('data-tipo="npcs"'));
+  const hSem = R.resultadosBusca(av, idx, 'goblina', 'sala');
+  teste('chips: filtro inexistente nos resultados cai em Todos', hSem.includes('data-id="goblina"'));
+  teste('chips: um único tipo não mostra chips', !hSem.includes('chips-filtro'));
 }
 
 console.log('');

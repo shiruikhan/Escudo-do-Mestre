@@ -49,6 +49,7 @@
     indice: [],
     aba: 'bestiario',
     foco: null,
+    filtroBusca: null, // tipo escolhido nos chips da busca (null = todos)
     historico: [],   // pilha de hashes anteriores — alimenta o botão "Voltar"
   };
 
@@ -454,6 +455,7 @@
   // ---------- Navegação ----------
   function irParaAba(aba) {
     if (el.busca) el.busca.value = '';
+    state.filtroBusca = null;
     resetPilha = true;
     state.aba = aba;
     navegar(aba);
@@ -471,12 +473,13 @@
   function buscar() {
     const q = el.busca.value.trim();
     if (!q) {
+      state.filtroBusca = null;
       el.conteudo.innerHTML = window.Renderers.sugestoesFoco(state.aventura);
       el.conteudo.scrollTop = 0;
       window.scrollTo(0, 0);
       return;
     }
-    el.conteudo.innerHTML = window.Renderers.resultadosBusca(state.aventura, state.indice, q);
+    el.conteudo.innerHTML = window.Renderers.resultadosBusca(state.aventura, state.indice, q, state.filtroBusca);
     el.conteudo.scrollTop = 0;
     window.scrollTo(0, 0);
   }
@@ -757,6 +760,9 @@
 
       // Barra fixa da página (Livro, fichas, locais) abre a folha de seções.
       if (e.target.closest('[data-secoes]')) { abrirSecoes(); return; }
+
+      const filtro = e.target.closest('.chip-filtro');
+      if (filtro) { state.filtroBusca = filtro.dataset.filtroTipo || null; buscar(); return; }
 
       const irAba = e.target.closest('.goto-aba');
       if (irAba) { irParaAba(irAba.dataset.aba); return; }
