@@ -437,6 +437,49 @@ teste('lista de combate renderiza combatentes ordenados por iniciativa',
   sandbox.localStorage.getItem = orig.g; sandbox.localStorage.setItem = orig.s;
 }
 
+// ---------- CSS: escala de fontes ----------
+{
+  const css = fs.readFileSync(path.join(ROOT, 'assets', 'css', 'styles.css'), 'utf-8');
+  const literais = [];
+  for (const [, sel, corpo] of css.matchAll(/([^{}]*)\{([^{}]*)\}/g)) {
+    // Campos de formulário mantêm 16px: o iOS dá zoom automático em campos com fonte menor.
+    if (/\b(input|select|textarea)\b/.test(sel)) continue;
+    for (const m of corpo.matchAll(/font-size:\s*(\d+(?:\.\d+)?)px/g)) literais.push(+m[1]);
+    for (const m of corpo.matchAll(/font:\s*\d+\s+(\d+(?:\.\d+)?)px/g)) literais.push(+m[1]);
+  }
+  const escalados = [...css.matchAll(/calc\(\s*(\d+(?:\.\d+)?)px\s*\*\s*var\(--esc-fonte\)/g)].map(m => +m[1]);
+  teste('CSS: nenhum font-size/font >=15px fica fora do calc com --esc-fonte', literais.filter(n => n >= 15).length === 0);
+  teste('CSS: tamanhos de 12 a 14px não são escalados', !escalados.some(n => n < 15));
+  teste('CSS: --esc-fonte vale 1 no :root', /:root\s*\{[^}]*--esc-fonte:\s*1\s*;/.test(css));
+  // O piso de 11px é o rótulo que já existia (.verbete-dado small); a escala nunca cria fonte menor que 12px.
+  teste('CSS: fontes escaladas ficam >=12px e nenhuma fonte literal fica abaixo de 11px', literais.every(n => n >= 11) && escalados.every(n => n * 0.9 >= 12));
+
+  // Telas estreitas (<=380px): escala de fonte, espaçamento e margem lateral
+  const media = (css.match(/@media\s*\(max-width:\s*380px\)\s*\{([\s\S]*?)\r?\n\}/) || [])[1] || '';
+  teste('CSS: em <=380px --esc-fonte vale .9', /--esc-fonte:\s*\.9\s*;/.test(media));
+  teste('CSS: em <=380px --space-3 a --space-6 encolhem; --space-1/2 e --alvo-toque ficam',
+    /--space-3:\s*10px/.test(media) && /--space-4:\s*12px/.test(media) && /--space-5:\s*18px/.test(media) && /--space-6:\s*24px/.test(media) &&
+    !/--space-[12]:/.test(media) && !/--alvo-toque/.test(media));
+  teste('CSS: o <main> usa --space-4 nas laterais', /#conteudo[^{]*\{[^}]*padding-inline:\s*var\(--space-4\)/.test(css));
+  // As ilustrações cancelam o topo com -1 * --space-4; sem o mesmo valor no topo do #conteudo sobra uma faixa de 4px.
+  teste('CSS: o #conteudo usa --space-4 também no topo (ilustração sem faixa)', /#conteudo\s*\{[^}]*padding-top:\s*var\(--space-4\)/.test(css));
+
+  // Campos de formulário nunca descem de 16px (o iOS dá zoom ao focar campo menor).
+  const camposForm = ['.busca-input', '.cb-input', '.trilha-select', '.trilha-campo input', '.painel-notas-texto'];
+  const fonteDe = alvo => {
+    for (const [, sel, corpo] of css.matchAll(/([^{}]*)\{([^{}]*)\}/g)) {
+      if (sel.trim().split(/\s*,\s*/).some(s => s.endsWith(alvo))) {
+        const m = corpo.match(/font-size:\s*([^;]+);/) || corpo.match(/font:\s*\d+\s+([^\s;\/]+)/);
+        if (m) return m[1].trim();
+      }
+    }
+    return null;
+  };
+  // (.trilha-select já tinha 15px antes da escala; o piso aqui é "a escala não encolhe o campo".)
+  const okCampo = v => !!v && (/^(1[5-9]|[2-9]\d)(\.\d+)?px$/.test(v) || /^max\(\s*16px/.test(v));
+  teste('CSS: a escala não encolhe campos de formulário (o textarea de anotações usa max(16px, …))', camposForm.every(c => okCampo(fonteDe(c))));
+}
+
 console.log('');
 if (falhas) {
   console.error(`${falhas}/${total} teste(s) falharam.`);
